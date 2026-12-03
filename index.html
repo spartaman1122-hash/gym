@@ -160,6 +160,7 @@
   .sq.pending { opacity: 0.6; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12.5px; color: var(--text-soft); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend span[hidden] { display: none; }
   .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; background: var(--tile); }
   .legend i.went { background: var(--grad); }
   .legend i.skill { background: linear-gradient(135deg, #f0abfc, #a855f7); box-shadow: 0 0 8px rgba(192, 98, 255, 0.6); }
@@ -863,9 +864,9 @@
     <div class="legend">
       <span><i></i>didn't go</span>
       <span><i class="went"></i>went</span>
-      <span><i class="skill"></i>skill day</span>
+      <span id="legSkill"><i class="skill"></i>skill day</span>
     </div>
-    <div class="hint">Tap a day: once = went, twice = skill day, three times = off.</div>
+    <div class="hint" id="heatHint">Tap a day: once = went, twice = skill day, three times = off.</div>
   </section>
 
 
@@ -1226,7 +1227,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "4411650f102e";</script>
+<script>window.GYM_PAGE_VER = "1ff1c31be161";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -1890,6 +1891,9 @@ var QUOTES = [
   }
 
   function renderGrid() {
+    var skOn = DATA && DATA.me ? skillsOnFor(DATA.me) : true;   // skill days: only shown as a tap step with the ladder on
+    $('legSkill').hidden = !skOn && !(DATA && DATA.me && skillOf(DATA.me).length);   // old skill days still show + count
+    $('heatHint').textContent = skOn ? 'Tap a day: once = went, twice = skill day, three times = off.' : 'Tap a day: once = went, twice = off.';
     var weeks = weeksThatFit();
     var days = daySet(), per = setsPerDay(), skills = {};
     skillOf(DATA.me).forEach(function (d) { skills[d] = true; });
@@ -1910,7 +1914,7 @@ var QUOTES = [
       }
       html += '<div class="mon">' + lbl + '</div>';
     }
-    var dl = ['M', '', 'W', '', 'F', '', 'S'];
+    var dl = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];   // all seven (Alex 2026-12-03: "add tuesday and thursday")
     for (var r = 0; r < 7; r++) {
       html += '<div class="dl">' + dl[r] + '</div>';
       for (var c2 = 0; c2 < weeks; c2++) {
@@ -3142,9 +3146,10 @@ var QUOTES = [
     var b = ev.target.closest('.sq');
     if (!b || b.disabled) return;
     var day = b.getAttribute('data-day');
-    // off -> went (green) -> skill day (purple) -> off (Alex 2026-11-25)
+    // off -> went (green) -> skill day (purple) -> off (Alex 2026-11-25). Skill step only with the skill ladder switched
+    // on in the XP tab (Alex 2026-12-03: "only ... for people who apply the skill option"); else off -> went -> off.
     var was = dayState(day);
-    var went = was === false ? true : was === true ? 'skill' : false;
+    var went = was === false ? true : was === true && skillsOnFor(DATA.me) ? 'skill' : false;
     if (!(day in DAY_PEND)) DAY_BASE[day] = was;   // what the sheet has, for a roll back
     DAY_PEND[day] = went;
     // show it straight away, then save
