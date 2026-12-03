@@ -1180,7 +1180,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "0207d828a140";</script>
+<script>window.GYM_PAGE_VER = "5cd556468851";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -2175,7 +2175,7 @@ var QUOTES = [
     $('histTable').innerHTML = h + '</tbody></table>';
   }
 
-  // Progress chart for the exercise picked in History: one line for kg (exercises with kg) and one for reps per set
+  // Progress chart for the exercise picked in History: the kg line (exercises with kg), else reps per set
   // (or seconds per set for holds). One point per day: that day's best entry.
   function renderChart(byDate) { $('histChart').innerHTML = chartHtml(DATA.me, state.histExercise, byDate); }
   // byDate[date][person] = that person's entries of this exercise that day.
@@ -2191,7 +2191,9 @@ var QUOTES = [
       byDate[d][person].forEach(function (s) { if (!best || scoreOf(s) > scoreOf(best) || (scoreOf(s) === scoreOf(best) && avgReps(s) > avgReps(best))) best = s; });
       return { d: d, kg: best.kg, reps: one(avgReps(best)) };
     });
-    var html = (w ? chartSvg(pts, 'kg', 'Kg', ' kg') : '') + chartSvg(pts, 'reps', hold ? 'Seconds per set' : 'Reps per set', hold ? ' s' : '');
+    // Reps per set line only when there's no kg to show (Alex 2026-12-03: "remove the reps per set, that's not needed,
+    // i prefer to stay in low rep ranges"). Exercises without kg (holds, pike push-ups) keep it: it's their only line.
+    var html = w ? chartSvg(pts, 'kg', 'Kg', ' kg') : chartSvg(pts, 'reps', hold ? 'Seconds per set' : 'Reps per set', hold ? ' s' : '');
     // (Estimated 1RM chart removed, Alex 2026-11-27: "remove the estimated 1rm". The strength level stays.)
     if (pts.length < 2) html += '<p class="hint">Log it on another day and the line starts.</p>';
     return html;
