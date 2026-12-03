@@ -765,6 +765,34 @@
   .setkg { margin-top: 4px; }
   .setkg .skbtn { background: none; border: 0; padding: 4px 0; color: var(--text-soft); font: 600 12px var(--body); text-decoration: underline; cursor: pointer; }
   .setkg .stepper { margin-top: 2px; }
+  /* hold timer sheet (Alex 2026-12-03) */
+  .htsheet { z-index: 16; }
+  .sets2.hold .stepper button { display: none; }
+  .sets2.hold .stepper, .setgrid.hold .stepper { grid-template-columns: minmax(0, 1fr) !important; }
+  .htwheels { position: relative; display: flex; justify-content: center; align-items: center; gap: 6px; height: 200px; margin: 4px 0 6px; }
+  .htband { position: absolute; left: 8px; right: 8px; top: 80px; height: 40px; border-radius: 12px; background: rgba(169, 249, 158, .12); border: 1px solid rgba(169, 249, 158, .45); pointer-events: none; }
+  .htw { width: 92px; height: 200px; overflow-y: scroll; scroll-snap-type: y mandatory; padding: 80px 0; box-sizing: border-box; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+  .htw::-webkit-scrollbar { display: none; }
+  .htw div { height: 40px; line-height: 40px; text-align: center; scroll-snap-align: center; font: 600 24px Oswald, sans-serif; opacity: .3; }
+  .htw div.n1 { opacity: .55; } .htw div.sel { opacity: 1; font-size: 30px; }
+  .htu { color: var(--text-soft); font-weight: 600; font-size: 14px; }
+  .htquick { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .htquick button { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 8px 13px; font: 600 13px var(--body); cursor: pointer; }
+  .htquick button[hidden] { display: none; }
+  .htbig { width: 100%; margin-top: 10px; font-family: Oswald, sans-serif; font-size: 19px; min-height: 54px; }
+  .htput { display: block; width: 100%; margin-top: 8px; min-height: 46px; }
+  .htsub { text-align: center; color: var(--text-soft); font-size: 14px; margin-top: 4px; }
+  .htring { position: relative; width: min(250px, 70vw); aspect-ratio: 1; margin: 14px auto 6px; }
+  .htring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .httrack { fill: none; stroke: var(--line); stroke-width: 14; }
+  .htarc { fill: none; stroke: url(#htGrad); stroke-width: 14; stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
+  .htt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #htBig { font: 700 68px Oswald, sans-serif; line-height: 1; }
+  #htOf { color: var(--text-soft); font-size: 14px; margin-top: 4px; }
+  #htRun.over #htBig { color: #a9f99e; }
+  .htsheet.flash .qin { animation: htflash .4s ease-in-out 3; }
+  @keyframes htflash { 50% { background: #a9f99e; color: #06213a; } }
   /* hold stopwatch (Alex 2026-11-26) */
   .hwatch { display: none; width: 100%; margin-top: 6px; min-height: 46px; border-radius: 12px; border: 1px solid var(--line);
     background: transparent; color: inherit; font-family: Oswald, sans-serif; font-size: 17px; letter-spacing: .5px; cursor: pointer; }
@@ -1109,6 +1137,24 @@
 </div></div>
 
 
+<div class="qsheet htsheet" id="htSheet" hidden><div class="qin" role="dialog" aria-labelledby="htTitle">
+  <div id="htPick">
+    <div class="qhead"><div><b id="htTitle">How long?</b><small>Scroll to the time, then Start</small></div><button type="button" class="xbtn" id="htX" aria-label="Close">&times;</button></div>
+    <div class="htwheels"><div class="htband"></div>
+      <div class="htw" id="htMin"></div><span class="htu">min</span><div class="htw" id="htSec"></div><span class="htu">sec</span>
+    </div>
+    <div class="htquick"><button type="button" id="htLastB" hidden></button><button type="button" id="htBeatB" hidden></button></div>
+    <button type="button" class="primary htbig" id="htGo">&#9654; Start</button>
+    <button type="button" class="small-btn ghost htput" id="htPut">Just put it in</button>
+  </div>
+  <div id="htRun" hidden>
+    <div class="htsub" id="htRunSub"></div>
+    <div class="htring"><svg viewBox="0 0 250 250"><defs><linearGradient id="htGrad" x1="0" x2="1"><stop offset="0" stop-color="#a9f99e"/><stop offset="1" stop-color="#46add5"/></linearGradient></defs>
+      <circle cx="125" cy="125" r="112" class="httrack"/><circle cx="125" cy="125" r="112" class="htarc" id="htArc" stroke-dasharray="703.7"/></svg>
+      <div class="htt"><div id="htBig">0:00</div><small id="htOf"></small></div></div>
+    <button type="button" class="primary htbig" id="htStop">&#9632; Stop</button>
+  </div>
+</div></div>
 <div class="qsheet" id="quick" hidden><div class="qin" role="dialog" aria-labelledby="qTitle">
   <div class="qhead"><div><b id="qTitle"></b><small id="qSub"></small></div><button type="button" class="xbtn" id="qClose" aria-label="Close">&times;</button></div>
   <div class="field" id="qkgField">
@@ -1180,7 +1226,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "5cd556468851";</script>
+<script>window.GYM_PAGE_VER = "4411650f102e";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -4019,16 +4065,73 @@ var QUOTES = [
   }
   function closeQuick() { $('quick').hidden = true; quickSave = null; quickDel = null; watchPaint(); }
 
-  /* ---------- hold stopwatch (Alex 2026-11-26) ---------- */
-  // Hold exercises ("hold" in the name, seconds): a big Start / Stop under each set box (Log a set + the quick box).
-  // Kept as a start time in localStorage, not a ticking counter, so it keeps counting with the screen locked or the
-  // app in the back (and through a reload / update). Stop fills that set's seconds (max 600). -/+ still work.
-  var watchTick = null, wakeLock = null;   // (no top-level let/const: a page swap re-runs this)
+  /* ---------- hold timer (Alex 2026-12-03, was a plain stopwatch since 2026-11-26) ---------- */
+  // Hold exercises ("hold" in the name, seconds): "Timer" under each set box (Log a set + the quick box) opens
+  // #htSheet: scroll wheels (min + sec, 1 s steps) to pick the time, Start = countdown. At 0 it beeps (+ vibrates where
+  // the phone lets a web page: not iPhones) and keeps counting up (Alex: "keep counting up") until Stop; Stop fills the
+  // set with the seconds really held (stop early = fewer). "Just put it in" fills the box without a timer.
+  // Kept as {id, start, target, beeped} in localStorage (gym.watch), not a ticking counter: keeps the right time with
+  // the screen locked or after a reload (the beep can only sound while the app is open). Max 600 s.
+  var watchTick = null, wakeLock = null, htFor = null, htAudio = null;   // (no top-level let/const: a page swap re-runs this)
   ['r1', 'r2', 'r3', 'r4', 'r5', 'q1', 'q2', 'q3', 'q4', 'q5'].forEach(function (id) {
     var st = $(id).closest('.stepper'), b = document.createElement('button');
-    b.type = 'button'; b.className = 'hwatch'; b.setAttribute('data-watch', id); b.textContent = '\u23F1 Start';
+    b.type = 'button'; b.className = 'hwatch'; b.setAttribute('data-watch', id); b.textContent = '⏱ Timer';
     st.parentNode.insertBefore(b, st.nextSibling);
   });
+  (function () {   // wheels: 0-10 min, 0-59 s
+    function fill(el, n) { var h = ''; for (var i = 0; i < n; i++) h += '<div>' + i + '</div>'; el.innerHTML = h; }
+    fill($('htMin'), 11); fill($('htSec'), 60);
+  })();
+  var HT_ROW = 40;
+  function htGet() { var t = Math.round($('htMin').scrollTop / HT_ROW) * 60 + Math.round($('htSec').scrollTop / HT_ROW); return Math.min(600, Math.max(0, t)); }
+  function htSet(t) { t = Math.min(600, Math.max(0, t | 0)); $('htMin').scrollTop = Math.floor(t / 60) * HT_ROW; $('htSec').scrollTop = (t % 60) * HT_ROW; htLabel(); }
+  function htLabel() {
+    var t = htGet();
+    $('htGo').textContent = t ? '▶ Start ' + fmtWatch(t) : '▶ Start (counts up)';
+    $('htPut').textContent = 'Just put ' + fmtWatch(t) + ' in (no timer)'; $('htPut').disabled = !t;
+    [].forEach.call($('htSheet').querySelectorAll('.htw'), function (w) {
+      var i = Math.round(w.scrollTop / HT_ROW);
+      [].forEach.call(w.children, function (c, k) { c.className = k === i ? 'sel' : Math.abs(k - i) === 1 ? 'n1' : ''; });
+    });
+  }
+  ['htMin', 'htSec'].forEach(function (id) { $(id).addEventListener('scroll', htLabel, { passive: true }); });
+  function htEx(id) { return id.charAt(0) === 'q' ? quickEx : state.exercise; }
+  function htLast(id) {   // that set's seconds last time (else the best set of the last log)
+    var l = lastSet(DATA.me, htEx(id)); if (!l) return 0;
+    var r = repsOf(l), k = +id.slice(1) - 1;
+    return r[k] > 0 ? r[k] : Math.max.apply(null, r);
+  }
+  function htOpen(id) {
+    htFor = id;
+    var k = +id.slice(1), last = htLast(id), cur = parseInt($(id).value, 10) || 0;
+    $('htTitle').textContent = 'Set ' + k + ' · how long?';
+    $('htLastB').hidden = !last; if (last) { $('htLastB').textContent = 'Last time ' + fmtWatch(last); $('htLastB').setAttribute('data-t', last); }
+    $('htBeatB').hidden = !last; if (last) { $('htBeatB').textContent = 'Beat it ' + fmtWatch(Math.min(600, last + 5)); $('htBeatB').setAttribute('data-t', Math.min(600, last + 5)); }
+    $('htSheet').hidden = false; $('htPick').hidden = false; $('htRun').hidden = true;
+    htSet(cur || last || 30);
+  }
+  function htClose() { $('htSheet').hidden = true; htFor = null; }
+  function unlockAudio() {   // on the Start tap (iPhone only lets a page make sound after a tap)
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: sound even with the silent switch on
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      if (!htAudio) htAudio = new C();
+      if (htAudio.resume) htAudio.resume();
+      var src = htAudio.createBufferSource(); src.buffer = htAudio.createBuffer(1, 1, 22050); src.connect(htAudio.destination); src.start(0);
+    } catch (e) {}
+  }
+  function beep() {
+    try {
+      if (htAudio) [0, 0.25, 0.5].forEach(function (t, i) {
+        var o = htAudio.createOscillator(), g = htAudio.createGain(), at = htAudio.currentTime + t;
+        o.frequency.value = i === 2 ? 1320 : 880; o.connect(g); g.connect(htAudio.destination);
+        g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.5, at + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.2);
+        o.start(at); o.stop(at + 0.22);
+      });
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate([250, 120, 250]); } catch (e) {}
+    var sh = $('htSheet'); sh.classList.add('flash'); setTimeout(function () { sh.classList.remove('flash'); }, 1600);
+  }
   function watchGet() { var w = loadJSON('watch'); return w && w.id && w.start > 0 ? w : null; }
   function watchSecs(w) { return Math.min(600, Math.max(0, Math.round((Date.now() - w.start) / 1000))); }
   function fmtWatch(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
@@ -4038,13 +4141,21 @@ var QUOTES = [
       var inp = $(w.id), box = inp && inp.closest('.sets2');
       // its box closed, or not a hold any more: drop it (no numbers written)
       if (!box || !box.classList.contains('hold') || inp.closest('.xset[hidden], .qbox[hidden], #quick[hidden]')) return watchEnd(false);
-      var sec = watchSecs(w); inp.value = sec;
+      var sec = watchSecs(w), tg = w.target || 0; inp.value = sec;
       if (sec >= 600) return watchEnd(true);
+      if (tg && sec >= tg && !w.beeped) { w.beeped = true; saveJSON('watch', w); if (Date.now() - w.start < (tg + 5) * 1000) beep(); }
+      var over = !tg || sec >= tg;
+      $('htSheet').hidden = false; $('htPick').hidden = true; $('htRun').hidden = false; htFor = w.id;
+      $('htRunSub').textContent = 'Set ' + w.id.slice(1) + (tg ? ' · target ' + fmtWatch(tg) : ' · counting up');
+      $('htBig').textContent = over ? (tg ? '+' + fmtWatch(sec - tg) : fmtWatch(sec)) : fmtWatch(tg - sec);
+      $('htOf').textContent = over ? (tg ? 'held ' + fmtWatch(sec) + ', keep going' : 'held') : 'of ' + fmtWatch(tg);
+      $('htRun').classList.toggle('over', over && !!tg);
+      $('htArc').style.strokeDashoffset = (703.7 * (tg && !over ? 1 - sec / tg : 0)).toFixed(1);
     }
     document.querySelectorAll('.hwatch').forEach(function (b) {
       var on = !!w && b.getAttribute('data-watch') === w.id;
       b.classList.toggle('on', on);
-      b.textContent = on ? '\u25A0 Stop  ' + fmtWatch(watchSecs(w)) : '\u23F1 Start';
+      b.textContent = on ? '■ Stop  ' + fmtWatch(watchSecs(w)) : '⏱ Timer';
     });
   }
   function wake(on) {
@@ -4054,19 +4165,29 @@ var QUOTES = [
     } catch (e) {}
   }
   function watchRun() { clearInterval(watchTick); watchTick = setInterval(watchPaint, 250); wake(true); watchPaint(); }
-  function watchStart(id) { saveJSON('watch', { id: id, start: Date.now() }); $(id).value = 0; watchRun(); }
+  function watchStart(id, target) { saveJSON('watch', { id: id, start: Date.now(), target: target || 0 }); $(id).value = 0; watchRun(); }
   function watchEnd(fill) {
     var w = watchGet();
     forget('watch'); clearInterval(watchTick); watchTick = null; wake(false);
     if (w && fill && $(w.id)) { $(w.id).value = watchSecs(w); $(w.id).dispatchEvent(new Event('input', { bubbles: true })); }
+    if (w) htClose();
     watchPaint();
   }
   onG(document, 'click', function (ev) {
     var b = ev.target.closest && ev.target.closest('.hwatch'); if (!b) return;
     var id = b.getAttribute('data-watch'), w = watchGet();
-    if (w) watchEnd(true);            // Stop (or starting another set's: the running one stops first)
-    if (!w || w.id !== id) watchStart(id);
+    if (w) return watchEnd(true);     // a running one: Stop
+    htOpen(id);
   });
+  $('htGo').onclick = function () { var id = htFor, t = htGet(); if (!id) return; unlockAudio(); watchStart(id, t); };
+  $('htPut').onclick = function () {
+    var id = htFor, t = htGet(); if (!id || !t) return;
+    $(id).value = t; $(id).dispatchEvent(new Event('input', { bubbles: true })); htClose();
+  };
+  $('htStop').onclick = function () { watchEnd(true); };
+  $('htX').onclick = htClose;
+  $('htLastB').onclick = $('htBeatB').onclick = function () { htSet(+this.getAttribute('data-t')); };
+  $('htSheet').addEventListener('click', function (ev) { if (ev.target === $('htSheet') && !watchGet()) htClose(); });
   onG(document, 'visibilitychange', function () { if (!document.hidden && watchGet()) { wake(true); watchPaint(); } });
   if (watchGet()) watchRun();
   var quickDel = null;
