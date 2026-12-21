@@ -198,7 +198,7 @@
   .addrow .saveex { flex: 1 1 100%; }
   .linkbtn { display: block; margin: -4px auto 14px; border: 0; background: none; color: var(--accent); font-family: var(--body); font-size: 13.5px; font-weight: 700; cursor: pointer; min-height: 36px; }
   .rule { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .rule b { font-family: var(--display); font-weight: 700; font-size: 18px; }
+  .rule b { font-family: var(--display); font-weight: 700; font-size: 18px; white-space: nowrap; }
   .xpt td, .xpt th { text-align: right; } .xpt td:first-child, .xpt th:first-child { text-align: left; width: 40%; }
   .xpt td b { font-family: var(--display); font-weight: 700; font-size: 17px; }
   .xplog .row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -300,7 +300,8 @@
   .pnoteadd { margin-top: 6px; border: 1px dashed var(--line); border-radius: 999px; padding: 4px 10px; background: transparent; color: var(--text-soft); font: 600 12px var(--body); cursor: pointer; }
   .pnoteedit { margin-top: 6px; }
   .pnoteedit textarea { width: 100%; min-height: 64px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); color: var(--text); font: 14px var(--body); padding: 8px; }
-  .pnoteedit .nbtns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
+  .pnoteedit .nbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .pnoteedit .nbtns button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; }
   /* saved workouts (2026-11-26) */
   .wotitle { margin: -4px 0 10px; font-family: Oswald, sans-serif; font-size: 17px; letter-spacing: .3px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .wobox { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -371,7 +372,7 @@
   .clipb { background: none; border: 0; padding: 0 0 0 4px; font-size: 15px; cursor: pointer; }
   .qclip { display: flex; align-items: center; gap: 8px; margin: 10px 0 4px; flex-wrap: wrap; }
   .qclip span { flex: 1 1 auto; }
-  .qclipadd { display: inline-block; cursor: pointer; }
+  .qclipadd { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .clipview { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 16px; }
   .clipview[hidden] { display: none; }
   .progadd { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0 4px; }
@@ -475,6 +476,7 @@
   .rest .rcust[hidden] { display: none; }
   .rest .rcust button:not(.go) { padding: 0 9px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
   .rest button.go { padding: 0 10px; }
+  @media (max-width: 359px) { .rest { gap: 4px; padding: 8px 6px; } .rest button { padding: 0 9px; } .rest button.go { padding: 0 7px; font-size: 14px; } .rest .rcust button:not(.go) { padding: 0 6px; } }   /* small phones: the x was cut off */
   .rest .rbar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--grad); }
   .rest.over { border-color: transparent; background: var(--grad); }
   .rest.over .rt { color: var(--on-accent); font-size: 22px; }
@@ -661,6 +663,14 @@
   .sessbar .sessnote b { font-size: 14px; }
   .sesslist { font-size: 13px; color: var(--text-soft); margin: 2px 0 10px; }
   .sesslist b { color: var(--text); }
+  /* History by day (Alex 2026-12-21) */
+  .histtabs { margin-bottom: 6px; }
+  .hday { margin-top: 16px; }
+  .hday .recrow { align-items: center; }
+  .hday .hname { flex: 1 1 40%; min-width: 0; }
+  .hday .hvals { flex: 0 1 auto; max-width: 64%; text-align: right; font-weight: 700; }
+  .hday .hvals .line { padding: 3px 0; }
+  .hmore { width: 100%; margin-top: 14px; }
   .dbg { color: #56616c; font-size: 10px; margin-top: 14px; text-align: center; word-break: break-word; }
   .g-mut { color: #8a96a3; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
   .g-rate { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -809,7 +819,7 @@
   .quicklifts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .quicklifts:empty { display: none; }
   .quicklifts .ql-l { width: 100%; font-size: 12px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .12em; }
-  .mebtn { width: 40px; height: 40px; border-radius: 50%; background: #1d252c center 20% / cover no-repeat; border: 2px solid var(--accent); margin-top: 8px; padding: 0; cursor: pointer; }
+  .mebtn { width: 40px; height: 40px; border-radius: 50%; background: #1d252c center 20% / cover no-repeat; border: 2px solid var(--accent); margin-top: 8px; padding: 0; cursor: pointer; color: var(--text); font: 700 16px var(--display); }
   .topbtns { display: flex; gap: 8px; align-items: flex-start; }
   .restbtn { margin-top: 8px; width: 40px; height: 40px; font-size: 20px; }
   .outbox { margin: -6px 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--tile); color: var(--text); font-size: 13px; font-weight: 600; }
@@ -959,10 +969,14 @@
   <section class="card logcard" id="histCard">
     <button type="button" class="logtoggle" id="histToggle" aria-expanded="false" aria-controls="histBody"><h2>History</h2><span class="chev" aria-hidden="true">&#9662;</span></button>
     <div id="histBody" hidden>
+    <div class="seg histtabs" id="histTabs"><button type="button" data-hview="day">By day</button><button type="button" data-hview="ex">By exercise</button></div>
+    <div id="histDays"></div>
+    <div id="histEx">
     <div class="sesslist" id="sessList"></div>
     <div class="chips" id="histChips"></div>
     <div id="histChart"></div>
     <div id="histTable" style="margin-top:12px"></div>
+    </div>
     </div>
   </section>
 
@@ -1227,7 +1241,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "1ff1c31be161";</script>
+<script>window.GYM_PAGE_VER = "d4dd77b524ce";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -1322,7 +1336,7 @@ var QUOTES = [
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   function nice(s) { var d = parse(s); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; }
-  function fmtKg(n) { return (Math.round(n * 100) / 100).toString(); }
+  function fmtKg(n) { return (Math.round(n * 1000) / 1000).toString(); }   // 3 decimals: cable stacks are 14.375 kg; at 2 the box refilled 14.38 = a false "beat last time"
   function repsOf(s) { return [s.r1 || 0, s.r2 || 0, s.r3 || 0, s.r4 || 0, s.r5 || 0]; }
   function setCount(s) { return repsOf(s).filter(function (v) { return v > 0; }).length; }
   function totalReps(s) { return repsOf(s).reduce(function (a, b) { return a + b; }, 0); }
@@ -1341,7 +1355,7 @@ var QUOTES = [
   function isHold(ex) { return /hold/i.test(ex || ''); }
   var HOLD_SEC = 5;      // for XP, every 5 extra seconds held counts like 1 extra rep
   // Pull-ups, dips, push-ups: kg on a belt on top of bodyweight. Anything else (bench, Smith...): the weight itself.
-  function kgLabel(ex) { return /pull|chin|dip|push|muscle/i.test(ex || '') ? 'Extra weight (kg)' : 'Weight (kg)'; }
+  function kgLabel(ex) { return isBodyLift(ex) ? 'Extra weight (kg)' : 'Weight (kg)'; }
   // Sets this log has: the plan's number when logging from the plan, else the exercise's usual number.
   function curSets() { return state.planId && state.planSets ? state.planSets : Math.min(5, Math.max(1, state.nsets || 1)); }
   function repsText(s) {
@@ -1572,18 +1586,24 @@ var QUOTES = [
   // A logged set or a gym-day tick that can't reach the sheet (no signal) waits here, on the phone, and sends itself
   // when the phone is back online. Each set carries a cid so a retry that already arrived isn't logged twice.
   // Items: {k: 'set', me, cid, p (what logSet gets), tmp (the set as shown)} or {k: 'day', me, cid, day, went}.
+  // Taking things back waits too (Ziad 2026-12-21: his 45 kg came back after he changed it):
+  //   {k: 'undo', me, cid, ids | log (a logSet whose answer got lost: may or may not have arrived), untick, plan, date}
+  //   {k: 'edit', me, cid, id, p (what editSet gets, del = delete)}
+  function undoHits(x, id) { return x.ids ? x.ids.indexOf(id) >= 0 : String(id).replace(/-\d$/, '').slice(-x.log.cid.length - 2) === ' #' + x.log.cid; }
+  function addUndo(o) { addOutbox(Object.assign({ k: 'undo', me: DATA.me, cid: newCid() }, o)); }
   function tmpsOf(x) { return x.tmps || [x.tmp]; }   // a log with drop sets shows as several entries
   function tmpIdsOf(x) { return tmpsOf(x).map(function (t) { return t.id; }); }
   function isOffline(e) {
     return (typeof navigator !== 'undefined' && navigator.onLine === false) ||
-      /network|connection|HTTP 0|timed? ?out|failed to fetch|unreachable|offline/i.test(rawMsg(e));
+      /network|connection|HTTP 0|timed? ?out|failed to fetch|load failed|unreachable|offline/i.test(rawMsg(e));
   }
   function newCid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function outbox() { return loadJSON('outbox') || []; }
   function setOutbox(list) { if (list.length) saveJSON('outbox', list); else forget('outbox'); showOutbox(); }
   function myOutbox() { return outbox().filter(function (x) { return DATA && x.me === DATA.me; }); }
   function addOutbox(item) {
-    var list = outbox().filter(function (x) { return !(item.k === 'day' && x.k === 'day' && x.me === item.me && x.day === item.day); });
+    var list = outbox().filter(function (x) { return !(item.k === 'day' && x.k === 'day' && x.me === item.me && x.day === item.day) &&
+      !(item.k === 'edit' && x.k === 'edit' && x.me === item.me && x.id === item.id); });
     list.push(item); setOutbox(list);
   }
   function dropOutbox(cid) {
@@ -1614,6 +1634,13 @@ var QUOTES = [
       } else if (x.k === 'plan') {
         if (!(d.plan || []).some(function (q) { return q.id === x.tmp.id || String(q.id).slice(-x.cid.length - 2) === ' #' + x.cid; }))
           d.plan = (d.plan || []).concat([Object.assign({}, x.tmp, { pending: true })]);
+      } else if (x.k === 'undo') {
+        d.sets = (d.sets || []).filter(function (t) { return !undoHits(x, t.id); });
+        if (x.untick && !d.sets.some(function (t) { return t.person === d.me && t.date === x.date; })) d.daysBy[d.me] = (d.daysBy[d.me] || []).filter(function (y) { return y !== x.date; });
+        if (x.plan) (d.plan || []).forEach(function (q) { if (q.id === x.plan) q.done = ''; });
+      } else if (x.k === 'edit') {
+        d.sets = x.p.del ? (d.sets || []).filter(function (t) { return t.id !== x.id; })
+          : (d.sets || []).map(function (t) { return t.id === x.id ? Object.assign({}, t, { kg: x.p.kg, r1: x.p.r1, r2: x.p.r2, r3: x.p.r3, r4: x.p.r4, r5: x.p.r5 }) : t; });
       } else if (x.k === 'day') {
         var a2 = (d.daysBy[d.me] || []).filter(function (y) { return y !== x.day; });
         d.daysBy[d.me] = x.went ? a2.concat([x.day]).sort() : a2;
@@ -1626,12 +1653,20 @@ var QUOTES = [
     return d;
   }
   var flushing = false;
+  // Lost answer: send the same log again (same cid = the server answers with the row it has, or makes it), then undo that.
+  function sendUndo(x) {
+    return queueTask(function () {
+      var undo = function (ids) { return call('undoSet', ids, !!x.untick, x.plan ? realPid(x.plan) : null); };
+      return x.ids ? undo(x.ids) : call('logSet', x.log).then(function (res) { return undo(res.ids || [res.id]); });
+    });
+  }
   function flushOutbox() {
     if (flushing || !DATA || !load('token') || !$('login').hidden) return;
     var next = myOutbox()[0];
     if (!next) { showOutbox(); return; }
     flushing = true;
-    var p = next.k === 'set' ? queued('logSet', next.p) : next.k === 'plan' ? queued('addPlan', next.p) : queued('toggleDay', next.day, next.went);
+    var p = next.k === 'set' ? queued('logSet', next.p) : next.k === 'plan' ? queued('addPlan', next.p)
+      : next.k === 'edit' ? queued('editSet', next.id, next.p) : next.k === 'undo' ? sendUndo(next) : queued('toggleDay', next.day, next.went);
     p.then(function (res) {
       flushing = false;
       dropOutbox(next.cid);
@@ -1647,6 +1682,8 @@ var QUOTES = [
       dropOutbox(next.cid);
       if (next.k === 'set') { var gone2 = tmpIdsOf(next); DATA.sets = DATA.sets.filter(function (x) { return gone2.indexOf(x.id) < 0; }); setData(DATA); }
       if (next.k === 'plan') { DATA.plan = DATA.plan.filter(function (x) { return x.id !== next.tmp.id; }); setData(DATA); }
+      if (next.k === 'edit' || next.k === 'undo') refresh();   // show what the server really has
+      if (next.k === 'undo' && next.log) { flushOutbox(); return; }   // that log was refused: nothing to take back
       toast('Not saved: ' + errMsg(e), null, true);
       flushOutbox();
     });
@@ -1839,7 +1876,7 @@ var QUOTES = [
         var v = scoreOf(s), r = bestRep(s);
         if (!b || v > b.v || (v === b.v && r > b.reps)) b = { v: v, kg: s.kg, reps: r, date: s.date };
       });
-      var w = weightedOf(ex, p), unit = isHold(ex) ? 's' : 'reps';
+      var w = weightedOf(ex, p), unit = isHold(ex) ? 's' : b.reps === 1 ? 'rep' : 'reps';
       return '<div><div class="label">Best ' + esc(ex.toLowerCase()) + '</div><div class="big">' + (w ? fmtKg(b.kg) + '<span class="unit">kg</span>' : b.reps + '<span class="unit">' + unit + '</span>') + '</div>' +
         '<div class="note">' + (w ? b.reps + ' rep' + (b.reps === 1 ? '' : 's') + ' &middot; ' : '') + nice(b.date).slice(4) + '</div></div>';
     }).join('');
@@ -2041,7 +2078,7 @@ var QUOTES = [
   var HOWTO = [
     [/muscle[ -]?up/i, ['Pull explosively to your lower chest, not your chin', 'Lean the chest over the bar / rings as you pass the top', 'Fast, tight transition: elbows go from behind you to over the hands', 'Finish with a full dip lockout'],
       ['Chicken-winging one arm over', 'Pulling too low (only to the chin)', 'Kipping wildly before strict pull-ups are solid'], ['Lats', 'Chest', 'Triceps', 'Biceps', 'Core']],
-    [/chin/i, ['Palms facing you, hands shoulder-width', 'Start from a dead hang, arms straight', 'Pull the elbows down to your ribs, chest to the bar', 'Chin clearly over the bar, then lower under control'],
+    [/\bchin/i, ['Palms facing you, hands shoulder-width', 'Start from a dead hang, arms straight', 'Pull the elbows down to your ribs, chest to the bar', 'Chin clearly over the bar, then lower under control'],
       ['Half reps (no dead hang)', 'Swinging or kicking', 'Craning the neck to get the chin over'], ['Lats', 'Biceps', 'Upper back', 'Forearms']],
     [/one[ -]?arm pull/i, ['Grip hard, shoulder packed down before you pull', 'Turn the body slightly toward the working arm', 'Pull the elbow to the hip, slow on the way down'],
       ['Shrugged shoulder at the bottom', 'Big swing to start the rep', 'Rushing it before 15+ clean pull-ups and archers'], ['Lats', 'Biceps', 'Forearms', 'Core']],
@@ -2186,7 +2223,38 @@ var QUOTES = [
     renderGhosts();
   }
 
+  // History by day (Alex 2026-12-21): a whole session at a glance, newest first. Tap a set to change it, like By exercise.
+  var HIST_DAYS = 5;
+  function histView() { return load('histView') === 'ex' ? 'ex' : 'day'; }
+  function histLine(g, ex) {   // one log (drop sets = several entries)
+    return '<div class="line">' + g.map(function (s) {
+      return '<span class="part' + (s.pending ? '' : ' editable') + '"' + (s.pending ? '' : ' data-edit="' + esc(s.id) + '" role="button" tabindex="0"') + '>' +
+        (weightedOf(ex) && !isBare(s) ? fmtKg(s.kg) + ' kg' + (g.length > 1 ? ' &times; ' : ' &middot; ') : '') + repsText(s) + (isHold(ex) && !isBare(s) ? ' s' : '') + '</span>' + clipBtn(s.id);
+    }).join(', ') + '</div>';
+  }
+  function renderHistDays() {
+    var v = histView(), by = {}, took = woByDay(Date.now());
+    $('histDays').hidden = v !== 'day'; $('histEx').hidden = v !== 'ex';
+    Array.prototype.forEach.call($('histTabs').children, function (b) { b.classList.toggle('on', b.getAttribute('data-hview') === v); });
+    DATA.sets.forEach(function (s) { if (s.person === DATA.me) (by[s.date] = by[s.date] || []).push(s); });
+    var dates = Object.keys(by).sort().reverse(), n = state.histDays || HIST_DAYS;
+    $('histDays').innerHTML = dates.slice(0, n).map(function (d) {
+      var exs = [], per = {};   // exercise -> its logs that day, in the order they were done
+      by[d].forEach(function (s) {
+        if (!per[s.exercise]) { per[s.exercise] = { keys: {}, logs: [] }; exs.push(s.exercise); }
+        var e = per[s.exercise], k = groupKey(s);
+        if (e.keys[k] === undefined) { e.keys[k] = e.logs.length; e.logs.push([]); }
+        e.logs[e.keys[k]].push(s);
+      });
+      return '<div class="hday" data-hday="' + d + '"><div class="label">' + (d === todayStr() ? 'Today' : nice(d)) + ' &middot; ' + exs.length + ' exercise' + (exs.length === 1 ? '' : 's') +
+        (took[d] >= 60000 ? ' &middot; ' + hm(took[d]) : '') + '</div><div class="reclist">' + exs.map(function (ex) {
+          return '<div class="recrow"><span class="hname">' + esc(ex) + '</span><div class="hvals">' + per[ex].logs.map(function (g) { return histLine(g, ex); }).join('') + '</div></div>';
+        }).join('') + '</div></div>';
+    }).join('') + (dates.length > n ? '<button type="button" class="small-btn ghost hmore" id="histMore">Show older days</button>' : '') ||
+      '<div class="none">Nothing logged yet.</div>';
+  }
   function renderHistory() {
+    renderHistDays();
     // hidden exercises keep their History (only the ones you logged)
     var hl = DATA.exercises.concat((DATA.hiddenEx || []).filter(function (e) { return DATA.sets.some(function (s) { return s.person === DATA.me && s.exercise === e; }); }));
     if (!state.histExercise || hl.indexOf(state.histExercise) < 0) state.histExercise = hl[0];
@@ -2277,7 +2345,7 @@ var QUOTES = [
   /* ---------- bodyweight: total load and strength vs bodyweight ---------- */
   // Only for exercises where you lift your own body plus a belt (pull-ups, chin-ups, dips, push-ups, muscle-ups):
   // total load = bodyweight + extra kg; strength = total load / bodyweight (1.5x = you move 1.5 times your weight).
-  function isBodyLift(ex) { return /pull|chin|dip|push|muscle/i.test(ex || ''); }
+  function isBodyLift(ex) { return /\b(pull|chin|push|muscle)[ -]?ups?\b|\b(chins?|dips?)\b/i.test(ex || '') && !/machine|assist/i.test(ex); }   // whole words: "maCHINe", pulldown and pushdown are not
 
   /* ---------- estimated 1RM + strength level (Alex 2026-11-27) ----------
    * 1RM from one set: 1 rep = the load; 2-10 reps = average of Epley and Brzycki; 11+ = Epley, reps capped at 15.
@@ -2295,9 +2363,10 @@ var QUOTES = [
   }
   function stdKind(ex) {   // same as gym.std_kind: which exercises have a standard
     if (/hold|assist|band|negative|australian|bench dip|ring row|scap/i.test(ex || '')) return null;
+    if (!isBodyLift(ex)) return null;   // the server's "chin" also matches "machine"
     return /chin/i.test(ex) ? 'chin' : /pull[ -]?up/i.test(ex) ? 'pull' : /dip/i.test(ex) ? 'dip' : null;
   }
-  function levelOfLift(p, ex) { var st = DATA && DATA.strength && DATA.strength[p]; return st && st[ex] || null; }
+  function levelOfLift(p, ex) { var st = DATA && DATA.strength && DATA.strength[p]; return st && stdKind(ex) && st[ex] || null; }
   function slvBadge(p, ex) { var l = levelOfLift(p, ex); return l && l.lv >= 0 ? ' <span class="slv l' + (l.lv + 1) + '">' + esc(l.name) + '</span>' : ''; }
   function levelHtml(p, ex) {
     if (!DATA.strength || !stdKind(ex)) return '';
@@ -2376,7 +2445,7 @@ var QUOTES = [
   function optTag(x) { return x.optional ? '<span class="opttag">optional</span>' : ''; }
   function renderPlan() {
     var plan = DATA.plan || [], today = todayStr();
-    var todoAll = plan.filter(function (x) { return !x.done && !x.optional; });
+    var todoAll = plan.filter(function (x) { return x.person === DATA.me && !x.done && !x.optional; });   // yours only (it counted everyone's)
     $('planCount').textContent = todoAll.length ? '(' + todoAll.length + ')' : '';
     var form = $('planForm');
     document.body.appendChild(form);   // park the form while the cards are rebuilt
@@ -2550,7 +2619,7 @@ var QUOTES = [
       var bl = bwList(), bb = bwBest();
       h += '<section class="card" id="profBw"><h2>Strength vs bodyweight</h2>' +
         (bb.length ? bwTableHtml(bb) : '<div class="none">Log a weighted pull-up or dip and your total load shows here.</div>') +
-        (bl.length > 1 ? '<div style="margin-top:12px">' + chartSvg(bl, 'kg', 'Bodyweight', ' kg') + '</div>' : '') + '</section>';
+        (bl.length > 1 ? '<div style="margin-top:12px">' + chartSvg(bl.map(function (b) { return { d: b.date, kg: b.kg }; }), 'kg', 'Bodyweight', ' kg') + '</div>' : '') + '</section>';
     }
     // best lifts
     var best = {};
@@ -2558,7 +2627,7 @@ var QUOTES = [
     var exs = Object.keys(best);
     h += '<section class="card"><h2>Best lifts</h2>' + (exs.length ? '<div class="reclist">' + exs.map(function (e) {
       var s = best[e], w = weightedOf(e, p);
-      return '<div class="recrow"><span>' + esc(e) + slvBadge(p, e) + '<br><small>' + nice(s.date) + '</small></span><b>' + (w ? fmtKg(s.kg) + ' kg &times; ' + bestRep(s) : bestRep(s) + (isHold(e) ? ' s' : ' reps')) + '</b></div>';
+      return '<div class="recrow"><span>' + esc(e) + slvBadge(p, e) + '<br><small>' + nice(s.date) + '</small></span><b>' + (w ? fmtKg(s.kg) + ' kg &times; ' + bestRep(s) : bestRep(s) + (isHold(e) ? ' s' : bestRep(s) === 1 ? ' rep' : ' reps')) + '</b></div>';
     }).join('') + '</div>' : '<div class="none">Nothing logged yet.</div>') + '</section>';
     // charts
     if (exs.length) {
@@ -3294,7 +3363,7 @@ var QUOTES = [
     return order.map(function (p) { return (n[p] > 1 ? n[p] + ' &times; ' : '') + fmtKg(p); }).join(' + ');
   }
   function platesHtml(kg, ex) {
-    if (!ex || !(kg > 0)) return '';
+    if (!ex || !(kg > 0) || /machine|cable|pull-?down|push-?down|\bdeck\b|\brope\b/i.test(ex)) return '';   // weight stacks: no bar, no plates
     if (/^Extra/.test(kgLabel(ex))) {   // pull-ups, dips: plates on a belt, no bar
       var b = pickPlates(kg);
       return 'On the belt: <b>' + platesText(b.plates) + '</b>' + (b.left ? ' &middot; ' + fmtKg(b.left) + ' kg short' : '');
@@ -3563,6 +3632,7 @@ var QUOTES = [
     if (addedDay) tickLocal(date, true, true);
     var planItem = planId ? (DATA.plan || []).filter(function (x) { return x.id === planId; })[0] : null;
     if (planItem) planItem.done = date;
+    if (planId && outbox().some(function (x) { return x.k === 'undo' && x.plan === planId; })) setOutbox(outbox().map(function (x) { return x.k === 'undo' && x.plan === planId ? Object.assign({}, x, { plan: null }) : x; }));   // a waiting undo must not un-tick this new log's line
     // Taking the tick back: fresh data may have replaced the line object since (and its tmp id may be real by now).
     function unPlan() { if (planItem) (DATA.plan || []).forEach(function (x) { if (x.id === planId || x.id === realPid(planId)) x.done = ''; }); }
     clearFromPlan();
@@ -3572,7 +3642,7 @@ var QUOTES = [
     var evts = after.events.filter(function (e) { return tmpIds.indexOf(e.id) >= 0; });
     var recE = evts.filter(function (e) { return e.record; })[0], recT = recE && tmps[tmpIds.indexOf(recE.id)];
     if (recT) {
-      pop('New record!', who + ' · ' + ex + ' · ' + (weightedOf(ex) ? fmtKg(recT.kg) + ' kg' : bestRep(recT) + (isHold(ex) ? ' s held' : ' reps')), '+' + gained + ' XP');
+      pop('New record!', who + ' · ' + ex + ' · ' + (weightedOf(ex) ? fmtKg(recT.kg) + ' kg' : bestRep(recT) + (isHold(ex) ? ' s held' : bestRep(recT) === 1 ? ' rep' : ' reps')), '+' + gained + ' XP');
     } else if (evts.some(function (e) { return e.bonus; })) {
       pop('Beat last time!', who + ' · ' + evts.filter(function (e) { return e.bonus; }).map(function (e) { return e.why; }).join(' \u00b7 '), '+' + gained + ' XP');
     }
@@ -3598,12 +3668,14 @@ var QUOTES = [
       sets: Math.max(1, setCount(tmp)), cid: cid };
     if (bare) sp.bare = true;
     if (groups.length > 1) sp.more = groups.slice(1).map(function (g) { return { kg: g.kg, r1: g.rs[0], r2: g.rs[1], r3: g.rs[2], r4: g.rs[3], r5: g.rs[4] }; });
+    // Undone / changed, but the log's answer got lost: it may be saved or not, so the undo waits for signal and sorts it out.
+    function lostLog(untick, plan) { addUndo({ log: Object.assign({}, sp, { planId: null }), untick: untick, plan: plan, date: date }); }
     var saved = queued('logSet', sp), dropped = null;   // dropped: Undo / Change was tapped before this save answered
     saved.then(function (res) { o.realIds = res.ids || [res.id]; setData(keepPending(res.data, tmpIds)); })
       .catch(function (e) {
         // Undone / changed while it was still trying: a failed save is simply forgotten (it used to go to the outbox
         // with no signal and get sent later, bringing back the set that was undone or saving the old numbers too).
-        if (dropped) { dropped(); return; }
+        if (dropped) { dropped(e); return; }
         if (isOffline(e)) {   // no signal: keep it on screen, it waits on the phone and sends itself later
           var still = tmps.map(function (t) { return Object.assign({}, t, { pending: false }); });
           addOutbox({ k: 'set', me: DATA.me, cid: cid, p: sp, tmp: still[0], tmps: still });
@@ -3626,8 +3698,15 @@ var QUOTES = [
         openQuick({ exercise: ex, person: who, sets: nsets, allowBare: true }, origKgs[0], bare ? [0, 0, 0, 0, 0] : origRs, function (kg2, rs2, bare2, kgs2) {
           DATA.sets = DATA.sets.filter(function (x) { return tmpIds.indexOf(x.id) < 0 && (o.realIds || []).indexOf(x.id) < 0; });
           unPlan();
-          dropped = function () {};   // already off screen; the new log ticks the day and the line
-          if (!dropOutbox(cid)) queueTask(function () { return saved.then(function (res) { return call('undoSet', res.ids || res.id, false, res.plan); }); });
+          dropped = function (e) { if (isOffline(e)) lostLog(false, null); };   // already off screen; the new log ticks the day and the line
+          // Queued before the new log (its undo would un-tick the plan line again). No signal: it waits, so the old numbers
+          // never stay behind without a word (Ziad's 45 kg, 2026-12-10).
+          var res0 = null;
+          if (!dropOutbox(cid)) queueTask(function () { return saved.then(function (res) { res0 = res; return call('undoSet', res.ids || res.id, false, res.plan); }); }).catch(function (e) {
+            if (!res0) return;   // the log itself failed: dropped() above handled it
+            if (isOffline(e)) { addUndo({ ids: res0.ids || [res0.id], date: date }); setData(DATA); }
+            else { toast('The old numbers are still there: ' + errMsg(e) + '. Delete them in History.', null, true); refresh(); }
+          });
           logIt({ who: who, ex: ex, kg: kg2, kgs: kgs2, rs: rs2, nsets: nsets, date: date, planId: planId, quick: true, bare: bare2 });
         }, origKgs);
       }, false, 'Change');
@@ -3635,8 +3714,9 @@ var QUOTES = [
       toast(msg, function () {
         if (forgetQueued()) return;
         var failed = false;
-        dropped = function () {   // the save failed after all: take it off the screen, nothing to undo on the sheet
+        dropped = function (e) {   // the save failed after all: take it off the screen, nothing to undo on the sheet
           failed = true;
+          if (isOffline(e)) lostLog(addedDay, planId);
           DATA.sets = DATA.sets.filter(function (x) { return tmpIds.indexOf(x.id) < 0; });
           if (addedDay) tickLocal(date, false);
           unPlan();
@@ -3645,7 +3725,14 @@ var QUOTES = [
         // through the write queue: sent on its own, its answer could land after a later save's and wipe that one off screen
         queueTask(function () { return saved.then(function (res) { return call('undoSet', res.ids || res.id, !res.dayWasTicked, res.plan); }); })
           .then(function (d) { setData(keepPending(d)); toast('Undone'); })
-          .catch(function (e) { if (failed) toast('Undone'); else toast('Undo failed: ' + errMsg(e), null, true); });
+          .catch(function (e) {
+            if (failed) { toast('Undone'); return; }
+            if (!isOffline(e)) { toast('Undo failed: ' + errMsg(e), null, true); return; }
+            saved.then(function (res) {
+              addUndo({ ids: res.ids || [res.id], untick: !res.dayWasTicked, plan: res.plan || null, date: date });
+              setData(DATA); toast('Undone on your phone. It sends itself when you have signal.');
+            });
+          });
       });
     }
     return saved;
@@ -4397,13 +4484,18 @@ var QUOTES = [
     var n = Math.max(setCount(s0), 1);
     // Works on the sets as they are NOW (not as when the box opened: sets saved meanwhile must stay), and a failed save
     // only puts this one row back.
-    function apply(upd, call2, msg) {
+    function apply(upd, p, msg) {
+      p.ex = s0.exercise; p.date = s0.date;
       var at = DATA.sets.map(function (x) { return x.id; }).indexOf(id);
       DATA.sets = DATA.sets.filter(function (x) { return x.id !== id; });
       if (upd) DATA.sets.splice(at < 0 ? DATA.sets.length : at, 0, upd);
       setData(DATA);
-      call2.then(function (d) { setData(keepPending(d)); toast(msg); })
+      queued('editSet', id, p).then(function (d) { setData(keepPending(d)); toast(msg); })
         .catch(function (e) {
+          if (isOffline(e)) {   // no signal: it stays done here and sends itself later
+            addOutbox({ k: 'edit', me: DATA.me, cid: newCid(), id: id, p: p });
+            setData(DATA); toast('No signal: ' + msg.toLowerCase() + ' on your phone. It sends itself later.'); return;
+          }
           var i = DATA.sets.map(function (x) { return x.id; }).indexOf(id);
           if (i >= 0) DATA.sets[i] = s0; else DATA.sets.splice(Math.min(at < 0 ? DATA.sets.length : at, DATA.sets.length), 0, s0);
           setData(DATA); toast('Not saved: ' + errMsg(e), null, true);
@@ -4411,19 +4503,27 @@ var QUOTES = [
     }
     openQuick({ exercise: s0.exercise, person: nice(s0.date), sets: Math.max(n, setsOf(s0.exercise)), noDrop: true,
       onDelete: function () {
-        apply(null, queued('editSet', id, { del: true, ex: s0.exercise, date: s0.date }), 'Set deleted');
+        apply(null, { del: true }, 'Set deleted');
       } }, s0.kg, repsOf(s0), function (kg2, rs2) {
       rs2 = rs2.filter(function (v) { return v > 0; }); while (rs2.length < 5) rs2.push(0);   // a set at 0 = not done
       var upd = Object.assign({}, s0, { kg: kg2, r1: rs2[0], r2: rs2[1], r3: rs2[2], r4: rs2[3], r5: rs2[4] });
-      apply(upd,
-        queued('editSet', id, { kg: kg2, r1: rs2[0], r2: rs2[1], r3: rs2[2], r4: rs2[3], r5: rs2[4], ex: s0.exercise, date: s0.date }), 'Set changed');
+      apply(upd, { kg: kg2, r1: rs2[0], r2: rs2[1], r3: rs2[2], r4: rs2[3], r5: rs2[4] }, 'Set changed');
     });
     $('qTitle').textContent = 'Edit: ' + s0.exercise;
     clipRow(id);
   }
-  $('histTable').addEventListener('click', function (ev) {
+  function histTap(ev) {
     var c = ev.target.closest('[data-clip]'); if (c) { ev.stopPropagation(); playClip(+c.getAttribute('data-clip')); return; }
     var l = ev.target.closest('[data-edit]'); if (l) editOld(l.getAttribute('data-edit'));
+  }
+  $('histTable').addEventListener('click', histTap);
+  $('histDays').addEventListener('click', function (ev) {
+    if (ev.target.id === 'histMore') { state.histDays = (state.histDays || HIST_DAYS) + 10; renderHistDays(); return; }
+    histTap(ev);
+  });
+  $('histTabs').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-hview]'); if (!b) return;
+    save('histView', b.getAttribute('data-hview')); renderHistDays();
   });
   $('qDone').onclick = function () { audio(); if (quickSave) quickSave(); };
   var quickBare = null;

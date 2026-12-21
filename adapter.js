@@ -30,15 +30,19 @@
     return withTimeout(fetch(C.url + '/rest/v1/rpc/api', {
       method: 'POST', headers: headers(), body: JSON.stringify({ fn: fn, args: args || [] }), cache: 'no-store',
     }), 30000).then(function (res) {
-      return res.text().then(function (txt) {
+      if (res.status === 429 || (res.status >= 502 && res.status <= 504)) return noSignal('HTTP ' + res.status);   // busy / waking up: same as no signal
+      return res.text().catch(noSignal).then(function (txt) {
         var body = null;
         try { body = txt ? JSON.parse(txt) : null; } catch (e) {}
         if (!res.ok) throw new Error((body && (body.message || body.msg)) || ('Server error (HTTP ' + res.status + ')'));
         if (body && typeof body === 'object' && !Array.isArray(body) && typeof body.gymError === 'string') throw new Error(body.gymError);
         return body;
       });
-    });
+    }, noSignal);
   }
+  // The request never got through (or its answer got lost). Every browser words it differently (iPhone Safari just says
+  // "Load failed"), so the page gets one wording it knows as "no signal" and keeps the save on the phone.
+  function noSignal(e) { throw new Error('No connection' + (/timed out/.test(String(e && e.message)) ? ' (timed out)' : '')); }
 
   window.gymApi = function (fn, args) {
     if (fn === 'pageVer') return fetchVer(true);
