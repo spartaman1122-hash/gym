@@ -302,6 +302,39 @@
   .pnoteedit textarea { width: 100%; min-height: 64px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); color: var(--text); font: 14px var(--body); padding: 8px; }
   .pnoteedit .nbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .pnoteedit .nbtns button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; }
+  /* Food tab (2026-12-27) */
+  .tabbar.four { grid-template-columns: repeat(4, 1fr); gap: 4px; padding-left: 10px; padding-right: 10px; }
+  .fday { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; font-weight: 700; }
+  .fday .navbtn { margin: 0; }
+  .fsum { display: flex; gap: 16px; align-items: center; }
+  .fring { width: 128px; height: 128px; position: relative; flex: none; }
+  .fring svg { width: 100%; height: 100%; display: block; }
+  .fring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .fring b { font: 700 32px/1 var(--display); } .fring small { color: var(--text-soft); font-size: 12.5px; }
+  .fmacs { flex: 1; min-width: 0; display: grid; gap: 11px; }
+  .fmac p { display: flex; justify-content: space-between; gap: 6px; margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+  .fmac p span { color: var(--text-soft); font-weight: 500; white-space: nowrap; }
+  .fmac i { display: block; height: 8px; border-radius: 9px; background: var(--tile); overflow: hidden; } .fmac i u { display: block; height: 100%; border-radius: 9px; }
+  @media (max-width: 359px) { .fsum { gap: 10px; } .fring { width: 104px; height: 104px; } .fring b { font-size: 26px; } .fmac p { font-size: 13px; } .fmac p span { font-size: 12px; } }
+  .ffoot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .fmeal { display: flex; justify-content: space-between; align-items: center; gap: 10px; } .fmeal h2 { margin: 0; }
+  .fplus { width: 46px; height: 46px; border-radius: 14px; border: 0; background: var(--grad); color: var(--on-accent); font: 700 24px/1 var(--body); cursor: pointer; flex: none; }
+  .frow { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+  .frow:last-child { border-bottom: 0; }
+  .frow .ft { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; border: 0; background: none; color: var(--text); font: 500 15px/1.3 var(--body); padding: 11px 0; cursor: pointer; }
+  .frow .ft small { display: block; color: var(--text-soft); font-size: 12.5px; margin-top: 2px; }
+  .frow .ft b { white-space: nowrap; }
+  #foodSheet .qin { top: calc(18px + env(safe-area-inset-top)); overflow-y: auto; max-height: none; -webkit-overflow-scrolling: touch; }
+  #foodSheet h3 { font: 700 13px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--text-soft); margin: 18px 0 2px; }
+  #foodSheet .fin { width: 100%; box-sizing: border-box; }
+  .fbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 0; } .fbtns.one { grid-template-columns: 1fr; }
+  .fbtns .small-btn { padding: 0 8px; }
+  .fcam { position: relative; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 4 / 3; } .fcam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fcam i { position: absolute; left: 10%; right: 10%; top: 30%; bottom: 30%; border: 2px solid #a9f99e; border-radius: 14px; }
+  .frow .fin { flex: 1; min-width: 0; } .frow .small-btn { padding: 0 16px; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; } .fgrid label { font-size: 13px; color: var(--text-soft); display: grid; gap: 5px; }
+  .fnums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0; text-align: center; }
+  .fnums div { background: var(--tile); border-radius: 12px; padding: 9px 2px; } .fnums b { display: block; font: 700 20px var(--display); } .fnums small { color: var(--text-soft); font-size: 12px; }
   /* supersets (2026-12-27) */
   .planitem.ss { display: block; border: 1.5px solid #46add5; border-radius: 18px; padding: 10px 12px 12px; margin: 12px 0; background: rgba(70, 173, 213, .08); }
   .sshead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; color: #7fd3ee; }
@@ -461,7 +494,7 @@
     transition: transform 0.25s ease, visibility 0s linear 0.25s;
     background: var(--toast); color: var(--on-toast); border-radius: 16px; padding: 10px 10px 10px 16px;
     display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); width: max-content;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30); font-size: 15px; font-weight: 600; z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.30); font-size: 15px; font-weight: 600; z-index: 17;
   }
   .toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform 0.25s ease; }
   .toast button {
@@ -469,6 +502,7 @@
     font-weight: 700; font-size: 15px; min-height: 40px; padding: 0 14px; cursor: pointer;
   }
   .toast button[hidden] { display: none; }
+  .toast.thru { pointer-events: none; }
   .toast.err { background: #C0392B; color: #fff; }
   /* rest timer: a bar above the tabs */
   .rest {
@@ -1059,6 +1093,16 @@
   <div id="profBody"></div>
  </div>
 
+ <div class="page" id="pageFood" hidden>
+  <div class="topline">
+    <div>
+      <h1>Food</h1>
+      <p class="sub">Only you see this</p>
+    </div>
+  </div>
+  <div id="foodBody"></div>
+ </div>
+
  <div class="page" id="pageXp" hidden>
   <div class="topline">
     <div>
@@ -1096,6 +1140,7 @@
 <nav class="tabbar">
   <button type="button" id="tabToday" class="on">Today</button>
   <button type="button" id="tabNext">Next<span class="count" id="planCount"></span></button>
+  <button type="button" id="tabFood" hidden>Food</button>
   <button type="button" id="tabXp">XP</button>
 </nav>
 
@@ -1145,6 +1190,7 @@
   <label class="g-bt ghost"><input type="file" accept="image/*" id="acPhoto" hidden>CHANGE PHOTO</label>
   <div class="lgerr" id="acErr" role="alert"></div>
   <div class="acgym" id="acSkills"></div>
+  <div class="acgym" id="acFood"></div>
   <div class="acgym" id="acGym"></div>
   <button type="button" class="g-bt" id="acClose">BACK TO THE APP</button>
   <button type="button" class="g-sw" id="acOut">Log out</button>
@@ -1181,6 +1227,7 @@
     <button type="button" class="primary htbig" id="htStop">&#9632; Stop</button>
   </div>
 </div></div>
+<div class="qsheet" id="foodSheet" hidden><div class="qin" role="dialog" aria-labelledby="fsTitle" id="fsBody"></div></div>
 <div class="qsheet" id="quick" hidden><div class="qin" role="dialog" aria-labelledby="qTitle">
   <div class="qhead"><div><b id="qTitle"></b><small id="qSub"></small></div><button type="button" class="xbtn" id="qClose" aria-label="Close">&times;</button></div>
   <div class="field" id="qkgField">
@@ -1252,7 +1299,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "f051d3f1d6b9";</script>
+<script>window.GYM_PAGE_VER = "97d934a4aaa9";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -1481,7 +1528,7 @@ var QUOTES = [
   var inFlight = 0;   // server calls still waiting for an answer (auto-update waits for 0)
   function rawMsg(e) { return e && e.message ? e.message : String(e); }
   // Calls that only read. Every other call is a save: a getData that overlaps one is read again (getFresh).
-  var READ_CALLS = { getData: 1, gymCheck: 1, pageVer: 1, freshPage: 1, getPhotos: 1, login: 1, setFirstPin: 1, signup: 1, logout: 1 };
+  var READ_CALLS = { getData: 1, getFood: 1, gymCheck: 1, pageVer: 1, freshPage: 1, getPhotos: 1, login: 1, setFirstPin: 1, signup: 1, logout: 1 };
   var writeSeq = 0, writesOpen = 0, readWait = [];
   function call(fn) {
     var args = Array.prototype.slice.call(arguments, 1), used = load('token') || '', w = !READ_CALLS[fn];
@@ -1583,7 +1630,7 @@ var QUOTES = [
     var t = $('toast'), b = $('toastBtn');
     $('toastMsg').textContent = msg;
     b.textContent = label || 'Undo';
-    t.classList.toggle('err', !!isErr);
+    t.classList.toggle('err', !!isErr); t.classList.toggle('thru', !undoFn);   // nothing to tap in it: taps go through
     b.hidden = !undoFn;
     b.onclick = undoFn ? function () { hideToast(); undoFn(); } : null;
     t.classList.add('show');
@@ -2484,7 +2531,13 @@ var QUOTES = [
     });
   }
   function optTag(x) { return x.optional ? '<span class="opttag">optional</span>' : ''; }
+  // Fresh data can land while you type a workout's name or a note here: redrawing must not wipe it (or drop the keyboard).
   function renderPlan() {
+    var typed = ['woName', 'pnoteText'].map(function (id) { var e = $(id); return e && { id: id, v: e.value, f: document.activeElement === e, a: e.selectionStart, b: e.selectionEnd }; }).filter(Boolean);
+    drawPlan();
+    typed.forEach(function (t) { var e = $(t.id); if (!e) return; e.value = t.v; if (t.f) { e.focus({ preventScroll: true }); try { e.setSelectionRange(t.a, t.b); } catch (x) {} } });
+  }
+  function drawPlan() {
     var plan = DATA.plan || [], today = todayStr();
     var todoAll = plan.filter(function (x) { return x.person === DATA.me && !x.done && !x.optional; });   // yours only (it counted everyone's)
     $('planCount').textContent = todoAll.length ? '(' + todoAll.length + ')' : '';
@@ -2566,14 +2619,17 @@ var QUOTES = [
   }
 
   function showTab(t) {
+    if (t === 'food' && DATA && DATA.foodOff) t = 'today';
     state.tab = t; save('tab', t);
     $('pageToday').hidden = t !== 'today';
     $('pageNext').hidden = t !== 'next';
     $('pageXp').hidden = t !== 'xp';
+    $('pageFood').hidden = t !== 'food'; $('tabFood').classList.toggle('on', t === 'food');
     $('pageProfile').hidden = true; state.profile = null; if (typeof renderXpSkills === 'function' && DATA) renderXpSkills();
     $('tabToday').classList.toggle('on', t === 'today');
     $('tabNext').classList.toggle('on', t === 'next');
     $('tabXp').classList.toggle('on', t === 'xp');
+    if (t === 'food' && DATA && DATA.me && typeof foodOpen === 'function') foodOpen();
     if (t === 'today') renderGrid();   // grid needs a visible width to size itself
     window.scrollTo(0, 0);
   }
@@ -2622,7 +2678,7 @@ var QUOTES = [
   // Their gym days, streak, best lifts, charts and recent sets. Never bodyweight: the server only sends your own.
   function showProfile(p) {
     state.profile = p; state.profEx = null; state.profTab = 'home';
-    ['pageToday', 'pageNext', 'pageXp'].forEach(function (id) { $(id).hidden = true; });
+    ['pageToday', 'pageNext', 'pageFood', 'pageXp'].forEach(function (id) { $(id).hidden = true; });
     $('pageProfile').hidden = false;
     renderProfile(); renderXpSkills(); window.scrollTo(0, 0);
   }
@@ -3205,6 +3261,7 @@ var QUOTES = [
     if (typeof dayBusy === 'function' && dayBusy()) return 'saving';
     if (watchGet()) return 'stopwatch';
     if (outbox().length) return 'outbox';
+    if (shown('foodSheet')) return 'food open';
     if (shown('quick') || shown('planForm') || shown('acct') || $('noteText')) return 'box open';
     if ($('pop') && $('pop').classList.contains('show')) return 'pop-up';
     if (typeof lg !== 'undefined' && lg && lg.pin) return 'typing PIN';
@@ -3237,7 +3294,7 @@ var QUOTES = [
     document.open(); document.write(res.html); document.close();
   }
   $('updateBar').addEventListener('click', function (ev) { if (inDoor()) { ev.preventDefault(); doorReload(); } });   // front door: reload it, don't leave it
-  function setData(d) { d = full(d); if (d && d.plan && typeof PLAN_GONE !== 'undefined') d.plan = d.plan.filter(function (x) { return !PLAN_GONE[x.id]; }); checkVer(d); DATA = applyOutbox(d); if (typeof SS_PEND !== 'undefined') ssApply(DATA.plan); cacheData(d); if (typeof DAY_PEND !== 'undefined') dayPendApply(); showOutbox();
+  function setData(d) { d = full(d); if (d && d.plan && typeof PLAN_GONE !== 'undefined') d.plan = d.plan.filter(function (x) { return !PLAN_GONE[x.id]; }); checkVer(d); DATA = applyOutbox(d); if (typeof SS_PEND !== 'undefined') ssApply(DATA.plan); if (typeof foodTabs === 'function' && DATA.me) foodTabs(); cacheData(d); if (typeof DAY_PEND !== 'undefined') dayPendApply(); showOutbox();
     // A finger is down (2026-11-27, "clicked Adv tuck, it didn't tick"): redrawing now would swap the button under it and
     // the tap would be lost. Draw right after the finger lifts (the tap's click goes first).
     if (tapLater('data')) return;
@@ -3838,6 +3895,7 @@ var QUOTES = [
 
   $('tabToday').onclick = function () { showTab('today'); };
   $('tabNext').onclick = function () { showTab('next'); };
+  $('tabFood').onclick = function () { showTab('food'); };
   $('tabXp').onclick = function () { showTab('xp'); };
   $('xpLink').onclick = function () { showTab('xp'); };
 
@@ -4230,7 +4288,7 @@ var QUOTES = [
   var quickSave = null;
   // kgs = each set's kg (drop sets). item.noDrop: one kg for all sets (editing one old entry).
   function openQuick(item, kg, rs, onSave, kgs) {
-    hideClipRow();
+    hideClipRow(); hideToast();
     var ex = item.exercise, n = item.sets || setsOf(ex), hold = isHold(ex), w = weightedOf(ex), drop = w && !item.noDrop;
     $('qTitle').textContent = item.title || ex;
     $('qDone').innerHTML = item.next ? 'Next: ' + esc(item.next) + ' &rsaquo;' : 'Done &#10003;';
@@ -4919,6 +4977,397 @@ var QUOTES = [
     el.textContent = src ? '' : String(name || '').charAt(0).toUpperCase();
   }
 
+  /* ---------- Food tab: calories + macros (Alex 2026-12-27) ----------
+   * Private: getFood only ever sends your own. FOOD = {me, log: [{id, date, meal, food, amount, unit, kcal, p, c, f}], goal}.
+   * Every change shows at once, goes into a queue on the phone (gym.foodq) and is sent from there, so bad signal or
+   * closing the app never loses one. All calls are safe to send twice. No XP for food, on purpose. */
+  var FMEALS = [['b', 'Breakfast'], ['l', 'Lunch'], ['d', 'Dinner'], ['s', 'Snacks']];
+  // Everyday foods per 100 g / ml: name|kcal|protein|carbs|fat|portion|grams[|ml]. Typical UK values, rounded.
+  var FBASIC = (
+    'Chicken breast, cooked|165|31|0|3.6|breast|150\nChicken thigh, cooked|209|26|0|10.9|thigh|90\nChicken wings, cooked|254|24|0|17|wing|34\n' +
+    'Turkey breast, cooked|147|30|0|2.1|slice|30\nBeef mince 5% fat, cooked|174|27|0|7|portion|125\nBeef mince 20% fat, cooked|254|25|0|17|portion|125\n' +
+    'Beef steak, grilled|217|29|0|11|steak|200\nLamb chop, grilled|294|25|0|21|chop|90\nPork chop, grilled|231|27|0|13|chop|130\n' +
+    'Bacon, grilled|337|25|1|26|rasher|20\nHam, sliced|107|18|1.5|3.3|slice|25\nSausage, pork, grilled|294|15|10|21.5|sausage|55\n' +
+    'Salmon, cooked|206|22|0|13|fillet|130\nTuna, tinned in water|109|25|0|0.8|tin|110\nCod, cooked|96|21|0|1|fillet|140\n' +
+    'Prawns, cooked|85|19|0.5|0.7|portion|100\nEgg|143|12.6|0.7|9.9|egg|55\nEgg white|52|11|0.7|0.2|white|33\n' +
+    'Tofu, firm|125|13.5|2|7.5|portion|100\nWhey protein powder|385|78|7|5|scoop|30\nMilk, semi-skimmed|47|3.5|4.7|1.7|glass|250|ml\n' +
+    'Milk, whole|63|3.4|4.7|3.6|glass|250|ml\nMilk, skimmed|35|3.5|4.9|0.2|glass|250|ml\nOat milk|46|1|6.7|1.5|glass|250|ml\n' +
+    'Greek yoghurt, 0% fat|57|10|4|0.3|pot|170\nGreek yoghurt, full fat|120|5.5|4.5|9.3|pot|170\nYoghurt, fruit|90|4|13.5|2.2|pot|125\n' +
+    'Skyr|63|11|4|0.2|pot|150\nCottage cheese|90|11|3.5|3.7|half pot|150\nCheddar cheese|410|25|1|34|slice|25\n' +
+    'Mozzarella|260|18.5|1.5|20|ball|125\nFeta|275|15|2|23|portion|30\nHalloumi|320|22|2|25|slice|30\n' +
+    'Butter|740|0.6|0.6|82|tsp|5\nOlive oil|884|0|0|100|tbsp|13.5|ml\nWhite rice, cooked|130|2.7|28|0.3|portion|180\n' +
+    'Brown rice, cooked|125|2.7|26|1|portion|180\nPasta, cooked|157|5.8|31|0.9|portion|200\nNoodles, cooked|138|4.5|25|2|portion|200\n' +
+    'Couscous, cooked|115|3.8|23|0.2|portion|150\nQuinoa, cooked|120|4.4|21|1.9|portion|150\nPorridge oats, dry|375|12|60|8|portion|40\n' +
+    'Granola|450|10|63|17|portion|50\nCornflakes|378|7|84|0.9|bowl|30\nWeetabix|362|12|69|2|biscuit|19\n' +
+    'Bread, white|250|8.5|48|2|slice|38\nBread, wholemeal|230|10.5|41|2.5|slice|40\nSourdough bread|250|9|50|1.3|slice|50\n' +
+    'Bagel|265|10|52|1.6|bagel|85\nWrap, tortilla|300|8|50|7|wrap|62\nPitta bread|255|9|52|1.2|pitta|60\n' +
+    'Naan bread|290|9|49|6.5|naan|130\nCroissant|410|8|44|22.5|croissant|50\nPotato, boiled|80|1.8|17.5|0.1|portion|180\n' +
+    'Potato, baked|97|2.5|21.5|0.2|potato|200\nMashed potato|105|2|15.5|4|portion|180\nSweet potato, baked|90|2|20.7|0.2|potato|150\n' +
+    'Chips, oven|180|3|29|5.5|portion|165\nChips, takeaway|280|3.5|36|13.5|portion|200\nKidney beans, tinned|100|7.5|14.5|0.6|half tin|120\n' +
+    'Chickpeas, tinned|125|7.2|17|2.6|half tin|120\nLentils, cooked|110|8.5|17|0.5|portion|150\nBaked beans|80|4.8|13|0.5|half tin|200\n' +
+    'Hummus|290|7.5|11|24|portion|50\nBroccoli, cooked|34|3|4|0.6|portion|80\nCarrots|38|0.7|8|0.3|carrot|80\n' +
+    'Peas|75|5.5|10|0.9|portion|80\nSweetcorn|85|2.8|16|1.2|portion|80\nSpinach|22|2.8|1.5|0.6|handful|30\n' +
+    'Mushrooms|18|2|1.5|0.4|portion|80\nOnion|38|1|8|0.1|onion|110\nTomato|19|0.8|3.5|0.2|tomato|85\n' +
+    'Cucumber|14|0.7|2.2|0.1|portion|80\nSalad leaves|15|1.3|1.8|0.3|handful|30\nPepper, red|29|1|5.5|0.3|pepper|120\n' +
+    'Avocado|165|2|2|16|half|70\nBanana|90|1.2|20.5|0.3|banana|100\nApple|53|0.4|12.3|0.2|apple|130\n' +
+    'Orange|43|0.9|9|0.1|orange|140\nGrapes|67|0.6|16|0.2|handful|80\nStrawberries|32|0.7|6.5|0.3|handful|80\n' +
+    'Blueberries|52|0.7|11.5|0.3|handful|80\nMango|60|0.7|14|0.3|half|120\nPineapple|48|0.5|11|0.2|slice|80\n' +
+    'Dates|282|2.5|68|0.4|date|8\nPeanut butter|610|26|13|50|tbsp|16\nAlmonds|610|21|7|54|handful|25\n' +
+    'Cashews|585|18|27|45|handful|25\nPeanuts|590|26|12|48|handful|25\nHoney|320|0.3|80|0|tsp|7\n' +
+    'Jam|255|0.4|63|0|tsp|7\nSugar|400|0|100|0|tsp|4\nMayonnaise|700|1|1.5|77|tbsp|15\n' +
+    'Ketchup|105|1.2|24|0.1|tbsp|15\nMilk chocolate|535|7.5|57|30.5|small bar|45\nDark chocolate|580|8|36|43|square|10\n' +
+    'Crisps|525|6|52|32|bag|25\nProtein bar|360|33|32|11|bar|60\nDigestive biscuit|480|7|64|21|biscuit|15\n' +
+    'Ice cream|200|3.5|23|10.5|scoop|60\nPizza, cheese|265|11|33|10|slice|105\nBurger, beef in a bun|255|13.5|24|11.5|burger|220\n' +
+    'Doner kebab in pitta|235|13|18|12|kebab|300\nSushi roll|145|5|28|1.2|piece|30\nFalafel|300|11|28|15|piece|20\n' +
+    'Cola|42|0|10.6|0|can|330|ml\nOrange juice|44|0.7|10|0.1|glass|200|ml\nEnergy drink|45|0|11|0|can|250|ml\n' +
+    'Coffee, black|1|0.1|0|0|mug|250|ml\nLatte, semi-skimmed|45|3|4.3|1.6|cup|350|ml'
+  ).split('\n').map(function (l) { var x = l.split('|'); return { food: x[0], k: +x[1], p: +x[2], c: +x[3], f: +x[4], por: x[5], g: +x[6], unit: x[7] || 'g' }; });
+  var FOOD = null, foodDay = null, fs = null, foodSending = false, foodSeq = 0, offCtl = 0;
+  function mealName(m) { return FMEALS.filter(function (x) { return x[0] === m; })[0][1]; }
+  function n1(v) { return Math.round((+v || 0) * 10) / 10; }
+  function foodOn() { return !(DATA && DATA.foodOff); }
+  function foodQ() { return (loadJSON('foodq') || []).filter(function (x) { return DATA && x.me === DATA.me; }); }
+  function foodQSet(list) { if (list.length) saveJSON('foodq', list); else forget('foodq'); }
+  function foodApply(o) {   // one change, on the copy on screen
+    if (o.fn === 'putFood') o.arg.forEach(function (x) {
+      var i = FOOD.log.map(function (y) { return y.id; }).indexOf(x.id);
+      if (i < 0) FOOD.log.push(x); else FOOD.log[i] = x;
+    });
+    else if (o.fn === 'delFood') FOOD.log = FOOD.log.filter(function (y) { return y.id !== o.arg; });
+    else if (o.fn === 'foodGoal' && o.arg.kcal) FOOD.goal = o.arg;
+  }
+  function foodDo(fn, arg) {
+    var o = { me: DATA.me, fn: fn, arg: arg, q: newCid() };
+    foodQSet((loadJSON('foodq') || []).concat([o])); foodApply(o); foodSaved(); renderFood(); foodFlush();
+  }
+  function foodSaved() { saveJSON('food', FOOD); }
+  function foodFlush() {
+    if (foodSending || !DATA || !load('token') || !$('login').hidden) return;
+    var o = foodQ()[0]; if (!o) return;
+    foodSending = true;
+    var drop = function () { foodSeq++; foodQSet((loadJSON('foodq') || []).filter(function (x) { return x.q !== o.q; })); };
+    call(o.fn, o.arg).then(function () { foodSending = false; drop(); renderFoodNote(); foodFlush(); }, function (e) {
+      foodSending = false;
+      if (isOffline(e) || /^(Error:\s*)?LOGIN:/.test(rawMsg(e))) { renderFoodNote(true); return; }   // stays in the queue
+      drop(); toast('Not saved: ' + errMsg(e), null, true); foodLoad(); foodFlush();
+    });
+  }
+  function foodLoad() {
+    var me = DATA.me, seq = foodSeq;
+    return call('getFood').then(function (d) {
+      if (!DATA || DATA.me !== me || !d || !d.log) return;
+      if (seq !== foodSeq) return foodLoad();   // something was saved meanwhile: this answer may not have it
+      FOOD = { me: me, log: d.log, goal: d.goal || null }; foodQ().forEach(foodApply); foodSaved(); renderFood();
+    }).catch(function (e) { if (!FOOD) { FOOD = { me: me, log: [], goal: null, none: true }; renderFood(); } });
+  }
+  function foodOpen() {   // the tab was tapped: the saved copy at once, fresh in the background
+    if (!FOOD || FOOD.me !== DATA.me) { var c = loadJSON('food'); FOOD = c && c.me === DATA.me ? c : null; }
+    if (!foodDay || foodDay === state.foodToday) foodDay = todayStr();
+    state.foodToday = todayStr(); renderFood(); foodLoad(); foodFlush();
+  }
+  setInterval(function () { if (DATA && foodQ().length) foodFlush(); }, 30000);
+  onG(window, 'online', function () { foodFlush(); });
+  onG(document, 'visibilitychange', function () { if (document.hidden && scan) { scanStop(); scanMsg('Camera off. Tap Back, then Scan again.'); }
+    if (!document.hidden && DATA && DATA.me) { foodFlush(); if (state.tab === 'food' && !$('pageFood').hidden) foodOpen(); } });
+  function dayFood(d, meal) { return FOOD.log.filter(function (x) { return x.date === d && (!meal || x.meal === meal); }); }
+  function fsum(list) { return list.reduce(function (t, x) { return { kcal: t.kcal + x.kcal, p: t.p + x.p, c: t.c + x.c, f: t.f + x.f }; }, { kcal: 0, p: 0, c: 0, f: 0 }); }
+  function fAmt(x) { return x.amount > 0 ? n1(x.amount) + ' ' + x.unit : ''; }
+  function fSub(x) { return [fAmt(x), Math.round(x.p) + ' g protein'].filter(Boolean).join(' &middot; '); }
+  function renderFoodNote(off) { var n = $('foodNote'); if (!n) return; var k = foodQ().length; n.hidden = !(k && (off || !foodSending)); }
+  function foodTabs() { $('tabFood').hidden = !foodOn(); document.querySelector('.tabbar').classList.toggle('four', foodOn()); }
+  function renderFood() {
+    if (!DATA || !DATA.me || $('pageFood').hidden) return;
+    var b = $('foodBody');
+    if (!FOOD) { b.innerHTML = '<div class="none">Loading&hellip;</div>'; return; }
+    var d = foodDay || todayStr(), today = todayStr(), t = fsum(dayFood(d)), g = FOOD.goal;
+    var h = '<div class="fday"><button type="button" class="navbtn" data-fday="-1" aria-label="Day before"' + (d <= ymd(addDays(new Date(), -34)) ? ' disabled' : '') + '>&#8249;</button><span id="foodDate">' +
+      (d === today ? 'Today' : d === ymd(addDays(new Date(), -1)) ? 'Yesterday' : nice(d)) + '</span><button type="button" class="navbtn" data-fday="1" aria-label="Day after"' + (d >= today ? ' disabled' : '') + '>&#8250;</button></div>' +
+      '<div class="outbox" id="foodNote" role="status" hidden>\u23F3 Saved on your phone. It sends itself when you have signal.</div>';
+    if (!g) {
+      h += '<section class="card hud" id="foodStart"><h2>' + (t.kcal ? Math.round(t.kcal) + ' kcal so far' : 'Eat for the gym') + '</h2><p class="hint">' +
+        (t.kcal ? Math.round(t.p) + ' g protein, ' + Math.round(t.c) + ' g carbs, ' + Math.round(t.f) + ' g fat. ' : '') + 'Set a daily target and see what\'s left. Takes 10 seconds.</p><button type="button" class="primary" data-fgoal="1">Set my target</button></section>';
+    } else {
+      var left = Math.round(g.kcal - t.kcal), C = 2 * Math.PI * 54, part = Math.min(1, t.kcal / g.kcal);
+      var mac = function (n, a, m, col) { return '<div class="fmac"><p>' + n + '<span>' + Math.round(a) + ' / ' + m + ' g</span></p><i><u style="width:' + Math.min(100, m ? 100 * a / m : 0) + '%;background:' + col + '"></u></i></div>'; };
+      h += '<section class="card hud" id="foodSum"><div class="fsum"><div class="fring"><svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="64" cy="64" r="54" fill="none" stroke="var(--tile)" stroke-width="12"/>' +
+        (part > 0 ? '<circle cx="64" cy="64" r="54" fill="none" stroke="#8ae6b0" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * part).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 64 64)"/>' : '') +
+        '</svg><div><b>' + Math.abs(left) + '</b><small>kcal ' + (left >= 0 ? 'left' : 'over') + '</small></div></div><div class="fmacs">' +
+        mac('Protein', t.p, g.p, '#a9f99e') + mac('Carbs', t.c, g.c, '#46add5') + mac('Fat', t.f, g.f, '#ffd166') + '</div></div>' +
+        '<div class="ffoot"><span class="note">' + Math.round(t.kcal) + ' of ' + g.kcal + ' kcal</span><button type="button" class="linkish" data-fgoal="1">Change target</button></div></section>';
+    }
+    FMEALS.forEach(function (m) {
+      var l = dayFood(d, m[0]);
+      h += '<section class="card" data-fmeal="' + m[0] + '"><div class="fmeal"><div><h2>' + m[1] + '</h2><span class="note">' + (l.length ? Math.round(fsum(l).kcal) + ' kcal' : 'Nothing yet') + '</span></div>' +
+        '<button type="button" class="fplus" data-fadd="' + m[0] + '" aria-label="Add to ' + m[1].toLowerCase() + '">+</button></div>' + l.map(function (x) {
+          return '<div class="frow"><button type="button" class="ft" data-fedit="' + esc(x.id) + '"><span>' + esc(x.food) + '<small>' + fSub(x) + '</small></span><b>' + Math.round(x.kcal) + '</b></button></div>';
+        }).join('') + '</section>';
+    });
+    b.innerHTML = h; renderFoodNote();
+  }
+  $('foodBody').addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-fday],[data-fgoal],[data-fadd],[data-fedit]'); if (!a) return;
+    if (a.hasAttribute('data-fday')) { foodDay = ymd(addDays(parse(foodDay || todayStr()), +a.getAttribute('data-fday'))); renderFood(); }
+    else if (a.hasAttribute('data-fgoal')) fsOpen({ v: 'goal' });
+    else if (a.hasAttribute('data-fadd')) fsOpen({ v: 'list', meal: a.getAttribute('data-fadd'), q: '' });
+    else { var x = FOOD.log.filter(function (y) { return y.id === a.getAttribute('data-fedit'); })[0]; if (x) fsOpen({ v: x.amount > 0 ? 'amt' : 'nums', meal: x.meal, edit: x, item: x.amount > 0 ? fPer(x) : null }); }
+  });
+
+  /* The add sheet. fs = {v: 'list' | 'amt' | 'nums' | 'goal', meal, q, item (per 100 + portion), edit (the row being changed)} */
+  function fPer(x) { var k = 100 / x.amount; return { food: x.food, k: x.kcal * k, p: x.p * k, c: x.c * k, f: x.f * k, unit: x.unit, g: x.amount, last: x }; }
+  function fRow(it, amount) {
+    var k = amount / 100;
+    return { id: newCid(), date: foodDay || todayStr(), meal: fs.meal, food: it.food.slice(0, 80), amount: n1(amount), unit: it.unit, kcal: n1(it.k * k), p: n1(it.p * k), c: n1(it.c * k), f: n1(it.f * k) };
+  }
+  function fsOpen(o) { fs = o; $('foodSheet').hidden = false; document.body.style.overflow = 'hidden'; fsDraw(); $('foodSheet').querySelector('.qin').scrollTop = 0; }
+  function fsClose() { scanStop(); fs = null; offCtl++; $('foodSheet').hidden = true; document.body.style.overflow = ''; $('fsBody').innerHTML = ''; }
+  function fHead(t, s) { return '<div class="qhead"><div><b id="fsTitle">' + t + '</b><small>' + (s || '') + '</small></div><button type="button" class="xbtn" data-fs="x" aria-label="Close">&times;</button></div>'; }
+  // What you eat a lot: most often first, this meal counts double. One entry per food, with the amount from last time.
+  function fUsuals() {
+    var by = {};
+    FOOD.log.forEach(function (x, i) { var k = x.food.toLowerCase(), e = by[k] = by[k] || { n: 0 }; e.n += x.meal === fs.meal ? 2 : 1; e.x = x; e.i = i; });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n || b.i - a.i; }).map(function (e) { return e.x; });
+  }
+  function fListRow(name, sub, kind, i) {
+    return '<div class="frow"><button type="button" class="ft" data-fs="open" data-k="' + kind + '" data-i="' + i + '"><span>' + esc(name) + '<small>' + sub + '</small></span></button>' +
+      '<button type="button" class="fplus" data-fs="quick" data-k="' + kind + '" data-i="' + i + '" aria-label="Add ' + esc(name) + '">+</button></div>';
+  }
+  function fPorSub(it) { return (it.por ? '1 ' + esc(it.por) + ' (' + n1(it.g) + ' ' + it.unit + ')' : n1(it.g) + ' ' + it.unit) + ' &middot; ' + Math.round(it.k * it.g / 100) + ' kcal &middot; ' + Math.round(it.p * it.g / 100) + ' g protein'; }
+  function fHit(name, words) { var n = name.toLowerCase(); return words.every(function (w) { return n.indexOf(w) >= 0; }); }
+  function fsResults() {
+    var q = fs.q.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), h = '', us = fUsuals();
+    fs.us = words.length ? us.filter(function (x) { return fHit(x.food, words); }).slice(0, 6) : us.slice(0, 12);
+    if (!words.length) {
+      var yd = ymd(addDays(parse(foodDay || todayStr()), -1)), y = dayFood(yd, fs.meal);
+      if (y.length) h += '<div class="frow"><button type="button" class="ft" data-fs="yest"><span>Same as ' + (foodDay === todayStr() ? 'yesterday' : 'the day before') + '<small>' + esc(y.map(function (x) { return x.food; }).join(', ')) + ' &middot; ' + Math.round(fsum(y).kcal) + ' kcal</small></span></button><button type="button" class="fplus" data-fs="yest" aria-label="Add the same as the day before">+</button></div>';
+    }
+    if (fs.us.length) h += '<h3>Your usuals</h3>' + fs.us.map(function (x, i) { return fListRow(x.food, [fAmt(x), Math.round(x.kcal) + ' kcal', Math.round(x.p) + ' g protein'].filter(Boolean).join(' &middot; '), 'us', i); }).join('');
+    // built-in foods: names starting with the word first
+    fs.bs = words.length ? FBASIC.filter(function (x) { return fHit(x.food, words); }).sort(function (a, b) { return a.food.toLowerCase().indexOf(words[0]) - b.food.toLowerCase().indexOf(words[0]); }).slice(0, 12)
+      : fs.us.length < 6 ? FBASIC.filter(function (x) { return /^(Chicken breast|Egg$|White rice|Porridge|Banana|Greek yoghurt, 0|Whey|Bread, whole)/.test(x.food) && !fs.us.some(function (u) { return u.food === x.food; }); }) : [];
+    if (fs.bs.length) h += '<h3>' + (words.length ? 'Everyday foods' : 'Popular') + '</h3>' + fs.bs.map(function (x, i) { return fListRow(x.food, fPorSub(x), 'bs', i); }).join('');
+    if (q.length >= 2) {
+      h += '<h3>Shop brands</h3>';
+      if (fs.off && fs.off.q === q) {
+        h += fs.off.state === 'wait' ? '<div class="none">Searching&hellip;</div>' : fs.off.state === 'err' ? '<div class="none">The free food database is busy right now.</div><div class="fbtns"><button type="button" class="small-btn ghost" data-fs="brands">Try again</button><button type="button" class="small-btn ghost" data-fs="nums">Type numbers</button></div>'
+          : fs.off.list.length ? fs.off.list.map(function (x, i) { return fListRow(x.food, fPorSub(x), 'off', i); }).join('') + '<p class="hint">From Open Food Facts. People fill it in, so check the packet if it looks off.</p>'
+          : '<div class="none">Nothing found. Try fewer words, or type the numbers from the packet.</div>';
+      } else h += '<div class="fbtns one"><button type="button" class="small-btn ghost" data-fs="brands">Search brands for &ldquo;' + esc(fs.q.trim()) + '&rdquo;</button></div>';
+    }
+    $('fsRes').innerHTML = h;
+  }
+  function fsDraw() {
+    scanStop(); hideToast();   // it sits over the sheet: never on top of Save
+    var h = '', b = $('fsBody');
+    if (fs.v === 'list') {
+      b.innerHTML = fHead('Add to ' + mealName(fs.meal).toLowerCase(), 'Tap + to add it, or the name to change the amount') +
+        '<input class="lginput fin" id="fsQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="50" placeholder="Search food, e.g. greek yoghurt"><div class="fbtns"><button type="button" class="small-btn ghost" data-fs="scan">Scan barcode</button><button type="button" class="small-btn ghost" data-fs="nums">Type numbers</button></div><div id="fsRes"></div>';
+      $('fsQ').value = fs.q; fsResults(); return;
+    }
+    if (fs.v === 'scan') {
+      b.innerHTML = fHead('Scan barcode', 'Hold it flat, about a hand away') + '<div class="fcam"><video id="fsCam" playsinline muted autoplay></video><i></i></div><div class="none" id="fsScanMsg" role="status">Starting the camera&hellip;</div>' +
+        '<label class="label" for="fsCode">Or type the number under it</label><div class="frow"><input class="lginput fin" id="fsCode" type="text" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="e.g. 5000159407236"><button type="button" class="small-btn" data-fs="code">Find</button></div>' +
+        '<div class="fbtns"><button type="button" class="small-btn ghost" data-fs="nums">Type numbers</button><button type="button" class="small-btn ghost" data-fs="back">Back</button></div>';
+      scanStart(); return;
+    }
+    if (fs.v === 'amt') {
+      var it = fs.item, e = fs.edit, start = fs.amount || it.g || 100;
+      h = fHead(esc(it.food), Math.round(it.k) + ' kcal per 100 ' + it.unit) + '<label class="label" for="fsAmt">How much? (' + it.unit + ')</label>' +
+        '<div class="stepper"><button type="button" data-fs="step" data-d="-1" aria-label="Less">&minus;</button><input id="fsAmt" type="text" inputmode="decimal" value="' + n1(start) + '"><button type="button" data-fs="step" data-d="1" aria-label="More">+</button></div>' +
+        '<div class="chips" style="margin-top:10px">' + (it.por ? [1, 2, 3] : [0.5, 1, 1.5, 2]).map(function (k) { return '<button type="button" class="chip" data-fs="set" data-g="' + n1(it.g * k) + '">' + (it.por ? k + ' ' + esc(it.por) + (k > 1 && !/half|bar$|tin$/.test(it.por) ? 's' : '') : n1(it.g * k) + ' ' + it.unit) + '</button>'; }).join('') + '</div><div class="fnums" id="fsNums"></div>';
+    } else if (fs.v === 'nums') {
+      var x = fs.edit || {}, inp = function (id, l, v, dec) { return '<label>' + l + '<input class="lginput fin" id="' + id + '" type="text" inputmode="' + (dec ? 'decimal' : 'numeric') + '" value="' + (v === undefined ? '' : n1(v)) + '" placeholder="0"></label>'; };
+      h = fHead(fs.edit ? 'Change it' : 'Type numbers', 'Only calories are needed') + '<label class="label" for="fnName">Name</label><input class="lginput fin" id="fnName" maxlength="80" autocomplete="off" placeholder="e.g. Mum\'s lasagne" value="' + esc(x.food || fs.q || '') + '">' +
+        '<div class="fgrid">' + inp('fnK', 'Calories (kcal)', x.kcal) + inp('fnP', 'Protein (g)', x.p, 1) + inp('fnC', 'Carbs (g)', x.c, 1) + inp('fnF', 'Fat (g)', x.f, 1) + '</div>';
+    } else if (fs.v === 'goal') {
+      var g = FOOD.goal, w = bwList().slice(-1)[0];
+      if (fs.w === undefined) fs.w = w ? w.kg : '';
+      h = fHead('Your daily target', 'Only you see this') + '<label class="label" for="fgW">Your weight (kg)</label><input class="lginput fin" id="fgW" type="text" inputmode="decimal" placeholder="e.g. 70" value="' + (fs.w || '') + '">' +
+        '<div class="label" style="margin-top:14px">What do you want?</div><div class="seg seg3">' + [['lose', 'Lose fat'], ['keep', 'Stay'], ['gain', 'Build']].map(function (k) { return '<button type="button" data-fs="aim" data-a="' + k[0] + '" class="' + (fs.aim === k[0] ? 'on' : '') + '">' + k[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="fgrid">' + [['fgK', 'Calories (kcal)', g && g.kcal], ['fgP', 'Protein (g)', g && g.p], ['fgC', 'Carbs (g)', g && g.c], ['fgF', 'Fat (g)', g && g.f]].map(function (k) { return '<label>' + k[1] + '<input class="lginput fin" id="' + k[0] + '" type="text" inputmode="numeric" value="' + (k[2] || '') + '"></label>'; }).join('') + '</div>' +
+        '<p class="hint" id="fgHint">A starting guess for someone who trains 3 times a week. Weigh yourself for 2 weeks: if your weight isn\'t doing what you want, move the calories by 150.</p>';
+    }
+    if (fs.v !== 'goal') h += '<div class="label">Meal</div><div class="chips">' + FMEALS.map(function (m) { return '<button type="button" class="chip' + (m[0] === fs.meal ? ' on' : '') + '" data-fs="meal" data-m="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>';
+    h += '<button type="button" class="primary" data-fs="save" style="margin-top:16px">' + (fs.v === 'goal' ? 'Save target' : fs.edit ? 'Save' : 'Add') + '</button>' +
+      (fs.edit ? '<button type="button" class="small-btn ghost qdel" data-fs="del" style="width:100%;margin-top:8px">Delete</button>' : fs.v !== 'goal' ? '<button type="button" class="small-btn ghost" data-fs="back" style="width:100%;margin-top:8px">Back</button>' : '');
+    b.innerHTML = h; if (fs.v === 'amt') fsNums();
+  }
+  function fNum(id) { var v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : 0; }
+  function fsNums() {
+    var k = fNum('fsAmt') / 100, it = fs.item;
+    $('fsNums').innerHTML = [[Math.round(it.k * k), 'kcal'], [n1(it.p * k) + ' g', 'protein'], [n1(it.c * k) + ' g', 'carbs'], [n1(it.f * k) + ' g', 'fat']].map(function (x) { return '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join('');
+  }
+  // Target: about 33 kcal per kg keeps a regular lifter's weight steady. Lose = 15 % less, build = 10 % more.
+  // Protein 1.8 g per kg (2 when losing), fat 0.9 g per kg, carbs the rest.
+  function fTarget(w, aim) {
+    var k = Math.max(1500, Math.round(w * 33 * (aim === 'lose' ? 0.85 : aim === 'gain' ? 1.1 : 1) / 50) * 50), p = Math.round(w * (aim === 'lose' ? 2 : 1.8)), f = Math.round(w * 0.9);
+    return { kcal: k, p: p, f: f, c: Math.max(0, Math.round((k - 4 * p - 9 * f) / 4)) };
+  }
+  function fAdded(rows) {
+    foodDo('putFood', rows);
+    toast('Added ' + (rows.length > 1 ? rows.length + ' foods' : rows[0].food) + ' \u00b7 ' + Math.round(fsum(rows).kcal) + ' kcal', function () { rows.forEach(function (r) { foodDo('delFood', r.id); }); if (fs && fs.v === 'list') fsResults(); });
+  }
+  function fCopy(x) { return Object.assign({}, x, { id: newCid(), date: foodDay || todayStr(), meal: fs.meal }); }
+  $('foodSheet').addEventListener('click', function (ev) {
+    if (ev.target === $('foodSheet')) { fsClose(); return; }
+    var a = ev.target.closest('[data-fs]'); if (!a || !fs) return;
+    var act = a.getAttribute('data-fs'), list = { us: fs.us, bs: fs.bs, off: fs.off && fs.off.list }[a.getAttribute('data-k')], it = list && list[+a.getAttribute('data-i')];
+    if (act === 'x') fsClose();
+    else if (act === 'quick' && it) {
+      if (nowMs() - (fs.at || -1e9) < 400) return; fs.at = nowMs();   // double tap = one
+      fAdded([it.id ? fCopy(it) : fRow(it, it.g)]);
+    }
+    else if (act === 'open' && it) { fs.v = it.id && !(it.amount > 0) ? 'nums' : 'amt'; fs.item = it.id ? (it.amount > 0 ? fPer(it) : null) : it; fs.pre = it.id ? it : null; fs.amount = 0; if (fs.v === 'nums') { fsDraw(); $('fnName').value = it.food; [['fnK', 'kcal'], ['fnP', 'p'], ['fnC', 'c'], ['fnF', 'f']].forEach(function (k) { $(k[0]).value = n1(it[k[1]]); }); } else fsDraw(); }
+    else if (act === 'yest') {
+      if (nowMs() - (fs.at || -1e9) < 400) return; fs.at = nowMs();
+      var y = dayFood(ymd(addDays(parse(foodDay || todayStr()), -1)), fs.meal).map(fCopy).slice(0, 40); fsClose2(function () { fAdded(y); });
+    }
+    else if (act === 'brands') fsBrands();
+    else if (act === 'scan') { fs.v = 'scan'; fsDraw(); }
+    else if (act === 'code') scanFound($('fsCode').value.replace(/\D/g, ''));
+    else if (act === 'nums') { fs.v = 'nums'; fs.edit = null; fsDraw(); $('fnName').focus(); }
+    else if (act === 'back') { fs.v = 'list'; fs.item = null; fsDraw(); }
+    else if (act === 'step') { var st = fs.item.por && fs.item.g < 60 ? fs.item.g : 10; $('fsAmt').value = n1(Math.max(0, fNum('fsAmt') + st * +a.getAttribute('data-d'))); fsNums(); }
+    else if (act === 'set') { $('fsAmt').value = a.getAttribute('data-g'); fsNums(); }
+    else if (act === 'meal') { fs.meal = a.getAttribute('data-m'); a.parentNode.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === a); }); }
+    else if (act === 'aim') {
+      var w = fNum('fgW'); if (!(w >= 25 && w <= 300)) { toast('Put your weight in first', null, true); $('fgW').focus(); return; }
+      fs.aim = a.getAttribute('data-a'); a.parentNode.querySelectorAll('button').forEach(function (c) { c.classList.toggle('on', c === a); });
+      var t = fTarget(w, fs.aim); $('fgK').value = t.kcal; $('fgP').value = t.p; $('fgC').value = t.c; $('fgF').value = t.f;
+      $('fgHint').textContent = fs.aim === 'lose' ? 'Slow and steady keeps your strength. Under 18: don\'t cut calories unless a doctor says so, eat to train instead.' : 'A starting guess for someone who trains 3 times a week. Weigh yourself for 2 weeks: if your weight isn\'t doing what you want, move the calories by 150.';
+    }
+    else if (act === 'del') {
+      if (!a.classList.contains('armed')) { a.classList.add('armed'); a.textContent = 'Tap again to delete'; return; }
+      var gone = fs.edit; fsClose(); foodDo('delFood', gone.id); toast('Deleted ' + gone.food, function () { foodDo('putFood', [gone]); });
+    }
+    else if (act === 'save') fsSave();
+  });
+  function fsClose2(then) { then(); fsClose(); }
+  function fsSave() {
+    var row, e = fs.edit;
+    if (fs.v === 'goal') {
+      var g = { kcal: Math.round(fNum('fgK')), p: Math.round(fNum('fgP')), c: Math.round(fNum('fgC')), f: Math.round(fNum('fgF')) };
+      if (!g.kcal) return toast('Pick what you want, or type your calories', null, true);
+      if (g.kcal < 1200) return toast('Under 1200 kcal a day is too low to be healthy', null, true);
+      if (g.kcal > 8000 || g.p > 500 || g.c > 1500 || g.f > 500 || g.p < 0 || g.c < 0 || g.f < 0) return toast('Those numbers look wrong', null, true);
+      fsClose(); foodDo('foodGoal', g); toast('Target saved'); return;
+    }
+    if (fs.v === 'amt') {
+      var amt = fNum('fsAmt'); if (!(amt > 0 && amt <= 10000)) return toast('How much did you have?', null, true);
+      row = fRow(fs.item, amt);
+    } else {
+      var nm = $('fnName').value.replace(/\s+/g, ' ').trim(), k = fNum('fnK');
+      if (!nm) return toast('Give it a name', null, true);
+      if (!(k > 0 && k <= 10000)) return toast('Put the calories in', null, true);
+      var m3 = ['fnP', 'fnC', 'fnF'].map(fNum); if (m3.some(function (v) { return v < 0 || v > 1000; })) return toast('Those numbers look wrong', null, true);
+      row = { id: newCid(), date: foodDay || todayStr(), meal: fs.meal, food: nm.slice(0, 80), amount: 0, unit: 'g', kcal: n1(k), p: n1(m3[0]), c: n1(m3[1]), f: n1(m3[2]) };
+    }
+    if (row.kcal > 10000 || row.p > 1000 || row.c > 2000 || row.f > 1000) return toast('That\'s a lot of food. Check the amount', null, true);
+    if (e) { row.id = e.id; row.date = e.date; fsClose(); foodDo('putFood', [row]); toast('Changed'); return; }
+    fsClose(); fAdded([row]);
+  }
+  $('foodSheet').addEventListener('input', function (ev) {
+    if (!fs) return;
+    if (ev.target.id === 'fsQ') { fs.q = ev.target.value; fsResults(); }
+    else if (ev.target.id === 'fsAmt') fsNums();
+    else if (ev.target.id === 'fgW') fs.w = ev.target.value;
+  });
+  $('foodSheet').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || !fs) return;
+    if (ev.target.id === 'fsCode') { ev.target.blur(); scanFound(ev.target.value.replace(/\D/g, '')); }
+    else if (ev.target.id === 'fsQ') { ev.target.blur(); if (fs.q.trim().length >= 2) fsBrands(); } else if (/^(fsAmt|fn|fg)/.test(ev.target.id)) fsSave();
+  });
+  /* Shop brands: Open Food Facts (free, public, asked straight from the phone; only the search words are sent). Their
+   * search says "busy" about half the time, so it is asked up to 4 times. Only on a tap, never while typing (their rule). */
+  function offItem(p) {
+    var n = p.nutriments || {}, k = +n['energy-kcal_100g'], g = +p.serving_quantity, name = String(p.product_name || '').replace(/\s+/g, ' ').trim();
+    if (!name || !(k >= 0 && k <= 950) || n['energy-kcal_100g'] === undefined) return null;
+    var br = String(p.brands || '').split(',')[0].trim(), v = function (x) { return Math.max(0, Math.min(100, +n[x] || 0)); };
+    if (br && name.toLowerCase().indexOf(br.toLowerCase()) < 0) name = br + ' ' + name;
+    return { food: name.slice(0, 80), k: k, p: v('proteins_100g'), c: v('carbohydrates_100g'), f: v('fat_100g'), g: g > 0 && g <= 1000 ? g : 100, por: g > 0 && g <= 1000 ? 'serving' : '', unit: /ml|cl|\bl\b/i.test(String(p.serving_size || p.quantity || '')) ? 'ml' : 'g' };
+  }
+  function offGet(url, tries) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('busy ' + r.status); return r.json(); }).catch(function (e) {
+      if (tries <= 1) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return offGet(url, tries - 1); });
+    });
+  }
+  var OFF_FIELDS = 'fields=code,product_name,brands,nutriments,serving_quantity,serving_size,quantity';
+  function fsBrands() {
+    var q = fs.q.trim(), my = ++offCtl, mine = fs;
+    fs.off = { q: q.toLowerCase(), state: 'wait', list: [] }; fsResults();
+    offGet('https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=24&sort_by=unique_scans_n&tagtype_0=countries&tag_contains_0=contains&tag_0=united-kingdom&' + OFF_FIELDS + '&search_terms=' + encodeURIComponent(q), 4).then(function (d) {
+      var seen = {}; return { state: 'ok', list: (d.products || []).map(offItem).filter(function (x) { if (!x || seen[x.food.toLowerCase()]) return false; seen[x.food.toLowerCase()] = 1; return true; }).slice(0, 15) };
+    }, function () { return { state: 'err', list: [] }; }).then(function (r) {
+      if (my !== offCtl || fs !== mine || fs.v !== 'list') return;   // closed or searched again meanwhile
+      fs.off = { q: q.toLowerCase(), state: r.state, list: r.list }; fsResults();
+    });
+  }
+  /* Barcode: iPhones have no built-in reader for web pages, so our own copy of zxing-wasm reads the camera picture on the
+   * phone (zxing.js + .wasm, about 1 MB, loaded on the first Scan). Pictures never leave the phone, only the number does. */
+  var scan = null, zxLoad = null;
+  function zxing() {
+    if (!zxLoad) zxLoad = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'zxing.js';
+      s.onload = function () { ZXingWASM.prepareZXingModule({ overrides: { locateFile: function (f) { return f; } } }); ok(ZXingWASM); };
+      s.onerror = function () { zxLoad = null; s.remove(); no(new Error('No connection')); };
+      document.head.appendChild(s);
+    });
+    return zxLoad;
+  }
+  function scanStop() { if (!scan) return; var s = scan; scan = null; clearTimeout(s.t); if (s.stream) s.stream.getTracks().forEach(function (t) { t.stop(); }); }
+  function scanMsg(m) { if ($('fsScanMsg')) $('fsScanMsg').textContent = m; }
+  function scanStart() {
+    var my = scan = { t: 0, stream: null };
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scanMsg("This phone won't let the app use the camera. Type the number instead."); return; }
+    Promise.all([zxing(), navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } }).then(function (st) {
+      if (scan !== my) { st.getTracks().forEach(function (t) { t.stop(); }); return; }   // closed while the permission box was open
+      my.stream = st; $('fsCam').srcObject = st; var pl = $('fsCam').play(); if (pl && pl.catch) pl.catch(function () {});
+    })]).then(function (r) {
+      if (scan !== my) return;
+      scanMsg('Looking for a barcode\u2026');
+      var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }), last = '';
+      (function look() {
+        if (scan !== my) return;
+        var v = $('fsCam'), next = function () { if (scan === my) my.t = setTimeout(look, 180); };
+        if (!v || !v.videoWidth) return next();
+        var w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 1000 / w); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+        cx.drawImage(v, 0, 0, cv.width, cv.height);
+        r[0].readBarcodes(cx.getImageData(0, 0, cv.width, cv.height), { formats: ['EAN13', 'EAN8', 'UPCA', 'UPCE'], tryHarder: true, maxNumberOfSymbols: 1 }).then(function (l) {
+          var c = l[0] && l[0].isValid !== false ? String(l[0].text || '').replace(/\D/g, '') : '';
+          if (scan === my && c && c === last) { if (navigator.vibrate) try { navigator.vibrate(60); } catch (e) {} scanFound(c); return; }   // the same number twice in a row: no misreads
+          last = c; next();
+        }, next);
+      })();
+    }).catch(function (e) {
+      if (scan !== my) return; scanStop();
+      scanMsg(/NotAllowed|Permission|denied/i.test(String(e && (e.name + e.message))) ? 'The camera is blocked. Allow it when your phone asks, or type the number instead.' : isOffline(e) ? 'No signal for the scanner. Type the number, or use Type numbers.' : "The camera didn't start. Type the number instead.");
+    });
+  }
+  function scanFound(code) {
+    if (!/^\d{8,14}$/.test(code)) { scanMsg('That number is too short. It has 8 to 14 digits.'); return; }
+    scanStop(); $('fsCode').value = code; scanMsg('Found ' + code + '. Looking it up\u2026');
+    var mine = fs, my = ++offCtl, still = function () { return my === offCtl && fs === mine && fs.v === 'scan'; };
+    fetch('https://world.openfoodfacts.org/api/v2/product/' + code + '.json?' + OFF_FIELDS).then(function (r) {
+      if (r.status === 404) return { status: 0 };
+      if (!r.ok) throw new Error('busy'); return r.json();
+    }).then(function (d) {
+      if (!still()) return;
+      var it = d.product && offItem(d.product);
+      if (it) { fs.v = 'amt'; fs.item = it; fs.edit = null; fs.amount = 0; fsDraw(); return; }
+      scanMsg((d.product ? 'That one has no calories filled in.' : "That one isn't in the free database.") + ' Tap Type numbers and copy them from the packet.');
+    }).catch(function () { if (still()) scanMsg("Couldn't look it up: no signal, or the food database is busy. Tap Find to try again."); });
+  }
+  // On / off switch in the account screen, like the skill ladder's.
+  function renderAcFood() {
+    if (!$('acFood') || !DATA) return;
+    $('acFood').innerHTML = '<div class="lbl">Food tab</div><label class="sw"><input type="checkbox" id="fdOn"' + (foodOn() ? ' checked' : '') + '> Calories and macros</label><div class="note">Off: the tab is hidden, nothing is deleted. Only you ever see your food.</div>';
+  }
+  $('acFood').addEventListener('change', function (ev) {
+    if (ev.target.id !== 'fdOn') return;
+    var on = ev.target.checked, was = DATA.foodOff; DATA.foodOff = !on; setData(DATA); foodTabs(); if (!on && state.tab === 'food') showTab('today');
+    call('foodGoal', { on: on }).catch(function (e) { DATA.foodOff = was; setData(DATA); foodTabs(); renderAcFood(); toast('Not saved: ' + errMsg(e), null, true); });
+  });
+
   /* ---------- login: name + PIN ---------- */
   // App data is cached on the phone so the app opens instantly; the server answer replaces it a moment later.
   function cacheData(d) {
@@ -4935,6 +5384,7 @@ var QUOTES = [
     DATA = applyOutbox(d); cacheData(d); showOutbox(); setTimeout(flushOutbox, 1500);
     state.who = d.me;
     // Already on screen (a 2nd start: log in again, fresh data after the saved copy): same finger-down guard as setData.
+    foodTabs();
     if (!started || !tapLater('all')) renderAll();
     if (!started) { started = true; prefill(); showTab(state.tab); }
     setMe(d.me);
@@ -5073,7 +5523,8 @@ var QUOTES = [
   // copy stays so the app opens instantly after the PIN. Log out on purpose: nothing of yours stays on this phone.
   function loggedOut(expired) {
     forget('token'); iconSave('');
-    if (!expired) { forget('data'); forget('photos'); }
+    if (!expired) { forget('data'); forget('photos'); forget('food'); FOOD = null; }
+    if (fs) fsClose();
     PHOTOS = {};
     showLogin();
     var u = expired && findUser(load('last'));
@@ -5241,7 +5692,7 @@ var QUOTES = [
 
   // Your account: change photo, log out.
   $('meBtn').onclick = function () {
-    state.gymName = false; renderAcGym(); renderAcSkills();
+    state.gymName = false; renderAcGym(); renderAcSkills(); renderAcFood();
     avatar($('acAv'), photoOf(DATA.me), DATA.me);
     $('acName').textContent = DATA.me.toUpperCase(); $('acErr').textContent = '';
     $('acct').hidden = false;
