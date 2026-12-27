@@ -302,6 +302,17 @@
   .pnoteedit textarea { width: 100%; min-height: 64px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0, 0, 0, .25); color: var(--text); font: 14px var(--body); padding: 8px; }
   .pnoteedit .nbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
   .pnoteedit .nbtns button { flex: 1 1 auto; min-height: 44px; padding: 0 8px; }
+  /* supersets (2026-12-27) */
+  .planitem.ss { display: block; border: 1.5px solid #46add5; border-radius: 18px; padding: 10px 12px 12px; margin: 12px 0; background: rgba(70, 173, 213, .08); }
+  .sshead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; color: #7fd3ee; }
+  .sshead .grip { margin: 0; } .sshead span.t { flex: 1; text-transform: uppercase; }
+  .sshead .split { border: 0; background: none; color: #7fd3ee; font: 700 14px var(--body); text-decoration: underline; min-height: 40px; padding: 0 4px; cursor: pointer; }
+  .ssrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+  .ssrow .what { flex: 1; min-width: 0; }
+  .ssabc { width: 28px; height: 28px; border-radius: 9px; background: var(--grad); color: var(--on-accent); display: grid; place-items: center; font: 700 14px var(--display); flex: none; }
+  .planitem.ss .didall { width: 100%; margin-top: 6px; }
+  .sslink { display: block; position: relative; z-index: 1; margin: -8px auto -6px; border: 1px dashed #46add5; background: var(--card); color: #7fd3ee; border-radius: 999px; min-height: 30px; padding: 0 14px; font: 700 12px var(--body); cursor: pointer; }
+  .planitem.ss + .sslink { margin: -4px auto; }
   /* saved workouts (2026-11-26) */
   .wotitle { margin: -4px 0 10px; font-family: Oswald, sans-serif; font-size: 17px; letter-spacing: .3px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .wobox { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -1241,7 +1252,7 @@
 <a class="update" id="updateBar" hidden target="_top" href="./">New version of the app is ready &middot; tap to reload</a>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" hidden>Undo</button></div>
 
-<script>window.GYM_PAGE_VER = "d4dd77b524ce";</script>
+<script>window.GYM_PAGE_VER = "f051d3f1d6b9";</script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script>
@@ -1638,6 +1649,8 @@ var QUOTES = [
         d.sets = (d.sets || []).filter(function (t) { return !undoHits(x, t.id); });
         if (x.untick && !d.sets.some(function (t) { return t.person === d.me && t.date === x.date; })) d.daysBy[d.me] = (d.daysBy[d.me] || []).filter(function (y) { return y !== x.date; });
         if (x.plan) (d.plan || []).forEach(function (q) { if (q.id === x.plan) q.done = ''; });
+      } else if (x.k === 'link') {
+        (d.plan || []).forEach(function (q) { if (x.ids.some(function (id) { return q.id === id || q.id === realPid(id); })) q.ss = x.key; });
       } else if (x.k === 'edit') {
         d.sets = x.p.del ? (d.sets || []).filter(function (t) { return t.id !== x.id; })
           : (d.sets || []).map(function (t) { return t.id === x.id ? Object.assign({}, t, { kg: x.p.kg, r1: x.p.r1, r2: x.p.r2, r3: x.p.r3, r4: x.p.r4, r5: x.p.r5 }) : t; });
@@ -1666,7 +1679,7 @@ var QUOTES = [
     if (!next) { showOutbox(); return; }
     flushing = true;
     var p = next.k === 'set' ? queued('logSet', next.p) : next.k === 'plan' ? queued('addPlan', next.p)
-      : next.k === 'edit' ? queued('editSet', next.id, next.p) : next.k === 'undo' ? sendUndo(next) : queued('toggleDay', next.day, next.went);
+      : next.k === 'link' ? queued('linkPlan', next.ids, next.key) : next.k === 'edit' ? queued('editSet', next.id, next.p) : next.k === 'undo' ? sendUndo(next) : queued('toggleDay', next.day, next.went);
     p.then(function (res) {
       flushing = false;
       dropOutbox(next.cid);
@@ -1682,7 +1695,7 @@ var QUOTES = [
       dropOutbox(next.cid);
       if (next.k === 'set') { var gone2 = tmpIdsOf(next); DATA.sets = DATA.sets.filter(function (x) { return gone2.indexOf(x.id) < 0; }); setData(DATA); }
       if (next.k === 'plan') { DATA.plan = DATA.plan.filter(function (x) { return x.id !== next.tmp.id; }); setData(DATA); }
-      if (next.k === 'edit' || next.k === 'undo') refresh();   // show what the server really has
+      if (next.k === 'edit' || next.k === 'undo' || next.k === 'link') refresh();   // show what the server really has
       if (next.k === 'undo' && next.log) { flushOutbox(); return; }   // that log was refused: nothing to take back
       toast('Not saved: ' + errMsg(e), null, true);
       flushOutbox();
@@ -2442,6 +2455,34 @@ var QUOTES = [
     var txt = main.length ? main.filter(function (x) { return x.done; }).length + ' / ' + main.length + ' done' : 'optional only';
     return '<span class="prog">' + txt + (bonus ? ' +' + bonus : '') + '</span>';
   }
+  // Supersets (Alex 2026-12-27): lines with the same tag `ss` are done back to back and shown as one box, where the first
+  // one stands. A tag only one line still has = a normal line. -> [[line], [lineA, lineB], ...]
+  var SS_MAX = 4;
+  function ssGroups(todo) {
+    var at = {}, out = [];
+    todo.forEach(function (x) {
+      if (x.ss && at[x.ss] !== undefined) { out[at[x.ss]].push(x); return; }
+      if (x.ss) at[x.ss] = out.length;
+      out.push([x]);
+    });
+    return out;
+  }
+  function ssTag(x, todo) { return x.ss && todo.filter(function (y) { return y.ss === x.ss; }).length > 1 ? '<span class="opttag">superset</span>' : ''; }
+  // Tags changed on this phone that the server hasn't answered yet: an answer to an earlier save must not undo them.
+  var SS_PEND = {}, ssSeq = 0;
+  function ssApply(plan) { (plan || []).forEach(function (x) { Object.keys(SS_PEND).forEach(function (id) { if (x.id === id || x.id === realPid(id)) x.ss = SS_PEND[id].key; }); }); }
+  function linkLines(ids, key) {
+    var old = {}, n = ++ssSeq;
+    ids.forEach(function (id) { var x = planItem(id); old[id] = x && x.ss || ''; SS_PEND[id] = { key: key, n: n }; });
+    var done = function () { ids.forEach(function (id) { if (SS_PEND[id] && SS_PEND[id].n === n) delete SS_PEND[id]; }); };
+    setData(DATA);
+    queued('linkPlan', ids, key).then(function (d) { done(); setData(keepPending(d)); }).catch(function (e) {
+      done();
+      if (isOffline(e)) { addOutbox({ k: 'link', me: DATA.me, cid: newCid(), ids: ids, key: key }); setData(DATA); return; }
+      ids.forEach(function (id) { var x = planItem(id); if (x) x.ss = old[id]; });
+      setData(DATA); toast('Not saved: ' + errMsg(e), null, true);
+    });
+  }
   function optTag(x) { return x.optional ? '<span class="opttag">optional</span>' : ''; }
   function renderPlan() {
     var plan = DATA.plan || [], today = todayStr();
@@ -2454,14 +2495,29 @@ var QUOTES = [
       var mine = plan.filter(function (x) { return x.person === p && (!x.done || x.done >= today); });
       var todo = mine.filter(function (x) { return !x.done; }), done = mine.filter(function (x) { return x.done; });
       var setsTxt = function (x) { var n = x.sets || setsOf(x.exercise); return n + ' set' + (n === 1 ? '' : 's'); };
-      var items = todo.map(function (x) {
-        return '<div class="planitem' + (x.pending ? ' pending' : '') + (x.optional ? ' opt' : '') + '" data-pid="' + esc(x.id) + '">' +
-          (can ? '<span class="grip" aria-label="Drag to reorder" title="Drag to reorder">&#8801;</span>' : '') +
-          '<div class="what"><div class="ex">' + esc(x.exercise) + optTag(x) + '</div>' +
+      var whatHtml = function (x) {
+        return '<div class="what"><div class="ex">' + esc(x.exercise) + optTag(x) + '</div>' +
           '<div class="nums">' + (weightedOf(x.exercise) ? '<span class="kg">' + fmtKg(x.kg) + ' kg</span> &middot; ' : '') + setsTxt(x) + '</div>' +
-          '<div class="last">' + lastText(p, x.exercise) + '</div>' + (p === DATA.me ? planNoteHtml(x) : '') + '</div>' +
-          (can ? '<button type="button" class="didit" data-did="' + esc(x.id) + '">Did it</button>' +
-          '<button type="button" class="xbtn" data-rm="' + esc(x.id) + '" aria-label="Remove">&times;</button>' : '') + '</div>';
+          '<div class="last">' + lastText(p, x.exercise) + '</div>' + (p === DATA.me ? planNoteHtml(x) : '') + '</div>';
+      };
+      var rmBtn = function (x) { return '<button type="button" class="xbtn" data-rm="' + esc(x.id) + '" aria-label="Remove ' + esc(x.exercise) + '">&times;</button>'; };
+      var grip = can ? '<span class="grip" aria-label="Drag to reorder" title="Drag to reorder">&#8801;</span>' : '';
+      var blocks = ssGroups(todo);
+      var items = blocks.map(function (g, gi) {
+        var x = g[0], ids = g.map(function (y) { return y.id; }), nx = blocks[gi + 1];
+        // between two lines: make them a superset (or add the next line to the one above). Up to SS_MAX exercises.
+        var link = can && nx && g.length + nx.length <= SS_MAX ? '<button type="button" class="sslink" data-sslink="' + esc(ids.concat(nx.map(function (y) { return y.id; })).join(',')) + '">\uD83D\uDD17 ' +
+          (g.length > 1 || nx.length > 1 ? 'Add to superset' : 'Superset') + '</button>' : '';
+        if (g.length > 1) {
+          var rounds = g[0].sets || setsOf(g[0].exercise), same = g.every(function (y) { return (y.sets || setsOf(y.exercise)) === rounds; });
+          return '<div class="planitem ss' + (g.some(function (y) { return y.pending; }) ? ' pending' : '') + '" data-pid="' + esc(ids.join(',')) + '"><div class="sshead">' + grip +
+            '<span class="t">\uD83D\uDD17 Superset' + (same ? ' &middot; ' + rounds + ' round' + (rounds === 1 ? '' : 's') : '') + '</span>' +
+            (can ? '<button type="button" class="split" data-sssplit="' + esc(ids.join(',')) + '">Split</button>' : '') + '</div>' +
+            g.map(function (y, k) { return '<div class="ssrow' + (y.optional ? ' opt' : '') + '"><span class="ssabc">' + 'ABCDEF'.charAt(k) + '</span>' + whatHtml(y) + (can ? rmBtn(y) : '') + '</div>'; }).join('') +
+            (can ? '<button type="button" class="primary didall" data-didall="' + esc(ids.join(',')) + '">Did ' + (g.length === 2 ? 'both' : 'all ' + g.length) + ' &#10003;</button>' : '') + '</div>' + link;
+        }
+        return '<div class="planitem' + (x.pending ? ' pending' : '') + (x.optional ? ' opt' : '') + '" data-pid="' + esc(x.id) + '">' + grip + whatHtml(x) +
+          (can ? '<button type="button" class="didit" data-did="' + esc(x.id) + '">Did it</button>' + rmBtn(x) : '') + '</div>' + link;
       }).join('') + done.map(function (x) {
         return '<div class="planitem done' + (x.optional ? ' opt' : '') + '" data-pid="' + esc(x.id) + '"><span class="tick" aria-hidden="true">&#10003;</span>' +
           '<div class="what"><div class="ex">' + esc(x.exercise) + optTag(x) + '</div><div class="last">Done today &middot; ' + setsTxt(x) + (x.optional ? ' &middot; bonus' : '') + '</div></div>' +
@@ -2652,7 +2708,7 @@ var QUOTES = [
     var todo = mine.filter(function (x) { return !x.done; }), done = mine.filter(function (x) { return x.done; });
     var setsTxt = function (x) { var n = x.sets || setsOf(x.exercise, p); return n + ' set' + (n === 1 ? '' : 's'); };
     var items = todo.map(function (x, k) {
-      return '<div class="planitem' + (x.optional ? ' opt' : '') + '"><span class="pnum">' + (k + 1) + '</span><div class="what"><div class="ex">' + esc(x.exercise) + optTag(x) + '</div>' +
+      return '<div class="planitem' + (x.optional ? ' opt' : '') + '"><span class="pnum">' + (k + 1) + '</span><div class="what"><div class="ex">' + esc(x.exercise) + ssTag(x, todo) + optTag(x) + '</div>' +
         '<div class="nums">' + (weightedOf(x.exercise, p) ? '<span class="kg">' + fmtKg(x.kg) + ' kg</span> &middot; ' : '') + setsTxt(x) + '</div>' +
         '<div class="last">' + lastText(p, x.exercise) + '</div></div></div>';
     }).join('') + done.map(function (x) {
@@ -3181,7 +3237,7 @@ var QUOTES = [
     document.open(); document.write(res.html); document.close();
   }
   $('updateBar').addEventListener('click', function (ev) { if (inDoor()) { ev.preventDefault(); doorReload(); } });   // front door: reload it, don't leave it
-  function setData(d) { d = full(d); if (d && d.plan && typeof PLAN_GONE !== 'undefined') d.plan = d.plan.filter(function (x) { return !PLAN_GONE[x.id]; }); checkVer(d); DATA = applyOutbox(d); cacheData(d); if (typeof DAY_PEND !== 'undefined') dayPendApply(); showOutbox();
+  function setData(d) { d = full(d); if (d && d.plan && typeof PLAN_GONE !== 'undefined') d.plan = d.plan.filter(function (x) { return !PLAN_GONE[x.id]; }); checkVer(d); DATA = applyOutbox(d); if (typeof SS_PEND !== 'undefined') ssApply(DATA.plan); cacheData(d); if (typeof DAY_PEND !== 'undefined') dayPendApply(); showOutbox();
     // A finger is down (2026-11-27, "clicked Adv tuck, it didn't tick"): redrawing now would swap the button under it and
     // the tap would be lost. Draw right after the finger lifts (the tap's click goes first).
     if (tapLater('data')) return;
@@ -3694,8 +3750,8 @@ var QUOTES = [
       : who + ': ' + (weightedOf(ex) && !bare ? fmtKg(kg) + ' kg ' : '') + ex + ' \u00b7 ' + repsText(tmp).replace(/&ndash;/g, '-') + (isHold(ex) && !bare ? ' s' : '') + (gained ? ' \u00b7 +' + gained + ' XP' : '');
     if (o.quick) {
       // "Did it" used last time's numbers: Change opens the little box to fix them
-      toast(msg, function () {
-        openQuick({ exercise: ex, person: who, sets: nsets, allowBare: true }, origKgs[0], bare ? [0, 0, 0, 0, 0] : origRs, function (kg2, rs2, bare2, kgs2) {
+      var change = function (title, next, then) {
+        openQuick({ exercise: ex, person: who, sets: nsets, allowBare: true, title: title, next: next }, origKgs[0], bare ? [0, 0, 0, 0, 0] : origRs, function (kg2, rs2, bare2, kgs2) {
           DATA.sets = DATA.sets.filter(function (x) { return tmpIds.indexOf(x.id) < 0 && (o.realIds || []).indexOf(x.id) < 0; });
           unPlan();
           dropped = function (e) { if (isOffline(e)) lostLog(false, null); };   // already off screen; the new log ticks the day and the line
@@ -3707,9 +3763,14 @@ var QUOTES = [
             if (isOffline(e)) { addUndo({ ids: res0.ids || [res0.id], date: date }); setData(DATA); }
             else { toast('The old numbers are still there: ' + errMsg(e) + '. Delete them in History.', null, true); refresh(); }
           });
-          logIt({ who: who, ex: ex, kg: kg2, kgs: kgs2, rs: rs2, nsets: nsets, date: date, planId: planId, quick: true, bare: bare2 });
+          var grp = then ? [] : null;
+          logIt({ who: who, ex: ex, kg: kg2, kgs: kgs2, rs: rs2, nsets: nsets, date: date, planId: planId, quick: true, bare: bare2, group: grp });
+          if (then) then(grp[0]);
         }, origKgs);
-      }, false, 'Change');
+      };
+      // part of a superset: no toast of its own, the superset shows one for all of them
+      if (o.group) o.group.push({ ex: ex, text: ex + ' ' + tmps.map(function (t) { return (weightedOf(ex) && !bare ? fmtKg(t.kg) + ' kg \u00d7 ' : '') + repsText(t).replace(/&ndash;/g, '-'); }).join(', ') + (isHold(ex) && !bare ? ' s' : ''), change: change });
+      else toast(msg, function () { change(); }, false, 'Change');
     } else {
       toast(msg, function () {
         if (forgetQueued()) return;
@@ -3801,32 +3862,71 @@ var QUOTES = [
       if (item.done) { renderPlan(); return; }
       lastDidAt = nowMs(); lastDidY = ev.clientY || 0;
       audio();   // unlock sound while we still have the tap (iPhone)
-      var n = item.sets || setsOf(item.exercise), prev = lastSet(item.person, item.exercise);
-      var kg = weightedOf(item.exercise) ? item.kg : 0;
-      var go = function (kg2, rs, bare, kgs, n2) {
-        logIt({ who: item.person, ex: item.exercise, kg: kg2, kgs: kgs, rs: rs, nsets: n2 || n, date: todayStr(), planId: item.id, quick: true, bare: bare });
-      };
-      var L = lastLog(item.person, item.exercise);
-      if (L && L.parts.length > 1 && weightedOf(item.exercise)) {
-        // last time had drop sets: repeat them too (Alex 2026-11-24). Main sets at the plan's kg (the plan's number of
-        // sets minus the drop sets, at least 1), then each drop set at its own kg as last time.
-        var mr = repsOf(L.main).filter(function (v) { return v > 0; }), dk = [], dr = [];
-        L.parts.slice(1).forEach(function (s) { repsOf(s).forEach(function (v) { if (v > 0) { dr.push(v); dk.push(s.kg); } }); });
-        var nm = Math.max(1, Math.min(5 - Math.min(dr.length, 4), n - dr.length)), rs3 = [], ks3 = [];
-        for (var a = 0; a < nm; a++) { rs3.push(mr[a] || mr[mr.length - 1]); ks3.push(kg); }
-        for (var b = 0; b < dr.length && rs3.length < 5; b++) { rs3.push(dr[b]); ks3.push(dk[b]); }
-        var n3 = rs3.length;
-        while (rs3.length < 5) { rs3.push(0); ks3.push(kg); }
-        go(kg, rs3, false, ks3, n3);
-      } else if (prev && prev.r1 > 0) {
-        // same as last time; extra planned sets copy the last set
-        var p5 = repsOf(prev), lastNon = p5.filter(function (v) { return v > 0; }).pop();
-        go(kg, [0, 1, 2, 3, 4].map(function (k) { return k < n ? (p5[k] || lastNon) : 0; }));
-      } else {
-        openQuick(Object.assign({ allowBare: true }, item), kg, [0, 0, 0, 0, 0], go);   // never done: ask for the numbers first (or Just done)
-      }
+      didNums(item, function (o) { logIt(o); });
+      return;
     }
+    var all = ev.target.closest('[data-didall]');
+    if (all) {
+      if (nowMs() - lastDidAt < 400 && Math.abs((ev.clientY || 0) - lastDidY) < 40) return;
+      lastDidAt = nowMs(); lastDidY = ev.clientY || 0;
+      audio();
+      didSuperset(all.getAttribute('data-didall').split(',').map(planItem).filter(function (x) { return x && !x.done; }));
+      return;
+    }
+    var lk = ev.target.closest('[data-sslink]'), sp = ev.target.closest('[data-sssplit]');
+    if (lk) { linkLines(lk.getAttribute('data-sslink').split(','), newCid()); toast('Superset made: do them back to back, then rest'); }
+    else if (sp) { linkLines(sp.getAttribute('data-sssplit').split(','), ''); toast('Split up again'); }
   });
+  // "Did it" for one plan line: works out last time's numbers and hands them to then(o) as what logIt takes. Never done
+  // before: asks first (closing that box = nothing happens). title / next: used by supersets ("A \u00b7 Dip", "Next: Pull-up").
+  function didNums(item, then, title, next) {
+    var n = item.sets || setsOf(item.exercise), prev = lastSet(item.person, item.exercise);
+    var kg = weightedOf(item.exercise) ? item.kg : 0;
+    var go = function (kg2, rs, bare, kgs, n2) {
+      then({ who: item.person, ex: item.exercise, kg: kg2, kgs: kgs, rs: rs, nsets: n2 || n, date: todayStr(), planId: item.id, quick: true, bare: bare });
+    };
+    var L = lastLog(item.person, item.exercise);
+    if (L && L.parts.length > 1 && weightedOf(item.exercise)) {
+      // last time had drop sets: repeat them too (Alex 2026-11-24). Main sets at the plan's kg (the plan's number of
+      // sets minus the drop sets, at least 1), then each drop set at its own kg as last time.
+      var mr = repsOf(L.main).filter(function (v) { return v > 0; }), dk = [], dr = [];
+      L.parts.slice(1).forEach(function (s) { repsOf(s).forEach(function (v) { if (v > 0) { dr.push(v); dk.push(s.kg); } }); });
+      var nm = Math.max(1, Math.min(5 - Math.min(dr.length, 4), n - dr.length)), rs3 = [], ks3 = [];
+      for (var a = 0; a < nm; a++) { rs3.push(mr[a] || mr[mr.length - 1]); ks3.push(kg); }
+      for (var b = 0; b < dr.length && rs3.length < 5; b++) { rs3.push(dr[b]); ks3.push(dk[b]); }
+      var n3 = rs3.length;
+      while (rs3.length < 5) { rs3.push(0); ks3.push(kg); }
+      go(kg, rs3, false, ks3, n3);
+    } else if (prev && prev.r1 > 0) {
+      // same as last time; extra planned sets copy the last set
+      var p5 = repsOf(prev), lastNon = p5.filter(function (v) { return v > 0; }).pop();
+      go(kg, [0, 1, 2, 3, 4].map(function (k) { return k < n ? (p5[k] || lastNon) : 0; }));
+    } else {
+      openQuick(Object.assign({ allowBare: true, title: title, next: next }, item), kg, [0, 0, 0, 0, 0], go);   // never done: ask for the numbers first (or Just done)
+    }
+  }
+  // Superset: get everyone's numbers first (close a box = nothing is logged), then log them all, one toast for the lot.
+  function didSuperset(items) {
+    var got = [];
+    (function step(i) {
+      if (i === items.length) { ssLog(got); return; }
+      didNums(items[i], function (o) { got.push(o); step(i + 1); }, 'ABCD'.charAt(i) + ' \u00b7 ' + items[i].exercise, items[i + 1] && items[i + 1].exercise);
+    })(0);
+  }
+  function ssLog(list) {
+    var logs = [];
+    list.forEach(function (o) { logIt(Object.assign({}, o, { group: logs })); });
+    ssToast(logs);
+  }
+  // Change on a superset: one box after the other, the ones already shown keep what was typed.
+  function ssToast(logs) {
+    toast('Superset: ' + logs.map(function (l) { return l.text; }).join(' + '), function () {
+      (function step(i) {
+        if (i === logs.length) { ssToast(logs); return; }
+        logs[i].change('ABCD'.charAt(i) + ' \u00b7 ' + logs[i].ex, logs[i + 1] && logs[i + 1].ex, function (again) { logs[i] = again; step(i + 1); });
+      })(0);
+    }, false, 'Change');
+  }
 
   $('planEx').addEventListener('click', function (ev) {
     if (exChipEdit(ev, 'plan', 'data-pex')) return;
@@ -3860,9 +3960,10 @@ var QUOTES = [
     var mine = (DATA.plan || []).filter(function (x) { return x.person === who; });
     var cid = newCid();   // same exercise twice is fine (two lines); the same add sent twice is not
     var tmp = { id: 'tmp-plan-' + cid, cid: cid, optional: optional, person: who, exercise: ex, kg: kg, r1: 0, r2: 0, sets: sets, done: '', pending: true,
-                workout: o.workout || '', order: mine.reduce(function (m, x) { return Math.max(m, x.order || 0); }, 0) + 1 };
+                workout: o.workout || '', ss: o.ss || '', order: mine.reduce(function (m, x) { return Math.max(m, x.order || 0); }, 0) + 1 };
     DATA.plan = (DATA.plan || []).concat([tmp]);
     var pp = { person: who, exercise: ex, kg: kg, sets: sets, cid: cid, optional: optional, workout: o.workout || '' };
+    if (o.ss) pp.ss = o.ss;
     queued('addPlan', pp).then(function (d) { planSaved(d, tmp); }).catch(function (e) {
       if (isOffline(e)) {   // no signal: the line stays, it waits on the phone and sends itself later
         addOutbox({ k: 'plan', me: DATA.me, cid: cid, p: pp, tmp: Object.assign({}, tmp) });
@@ -4026,9 +4127,10 @@ var QUOTES = [
     var w = (DATA.savedWo || []).filter(function (x) { return x.name === name; })[0]; if (!w) return;
     if (how === 'replace') myTodo().forEach(function (x) { removePlanLine(x.id); });
     var have = how === 'add' ? myTodo().map(function (x) { return x.exercise.toLowerCase(); }) : [], n = 0;
+    var ssNew = {};   // a fresh tag per load, so loading twice never glues two supersets together
     w.lines.forEach(function (l) {
       if (have.indexOf(l.exercise.toLowerCase()) >= 0) return;   // already on the plan: not twice
-      addPlanLine({ who: DATA.me, ex: l.exercise, kg: woKg(l, w), sets: l.sets, optional: l.optional, workout: w.name }); n++;
+      addPlanLine({ who: DATA.me, ex: l.exercise, kg: woKg(l, w), sets: l.sets, optional: l.optional, workout: w.name, ss: l.ss ? ssNew[l.ss] = ssNew[l.ss] || newCid() : '' }); n++;
     });
     state.wo = null; renderPlan();
     toast(w.name + ' loaded' + (n < w.lines.length ? ' (' + (w.lines.length - n) + ' already on the plan)' : '') + ': weights from last time');
@@ -4051,7 +4153,15 @@ var QUOTES = [
       .then(function (d) { setData(d); })
       .catch(function (e) { DATA.savedWo = keep; renderPlan(); toast('Not saved: ' + errMsg(e), null, true); });
   }
-  function planLines() { return myTodo().map(function (x) { return { exercise: x.exercise, sets: x.sets || setsOf(x.exercise), optional: !!x.optional, kg: weightedOf(x.exercise) ? x.kg || 0 : 0 }; }); }
+  function planLines() {
+    var out = [];   // in the order they show: a superset's lines together
+    ssGroups(myTodo()).forEach(function (g) { g.forEach(function (x) {
+      var l = { exercise: x.exercise, sets: x.sets || setsOf(x.exercise), optional: !!x.optional, kg: weightedOf(x.exercise) ? x.kg || 0 : 0 };
+      if (g.length > 1) l.ss = x.ss;
+      out.push(l);
+    }); });
+    return out;
+  }
   function nowStampLocal() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':' + p(d.getUTCSeconds()); }
   function woClick(ev) {
     var c = ev.target.closest('[data-wo]'), a = ev.target.closest('[data-woact]'), st = state.wo || {};
@@ -4096,6 +4206,7 @@ var QUOTES = [
       if (!now) return false;   // removed before the sheet had it: removePlan is on its way
       if (now.done && !y.done) y.done = now.done;
       y.order = now.order;
+      if (now.ss) y.ss = now.ss;
       return true;
     });
     setData(keepPending(d, tmp.id));
@@ -4121,7 +4232,8 @@ var QUOTES = [
   function openQuick(item, kg, rs, onSave, kgs) {
     hideClipRow();
     var ex = item.exercise, n = item.sets || setsOf(ex), hold = isHold(ex), w = weightedOf(ex), drop = w && !item.noDrop;
-    $('qTitle').textContent = ex;
+    $('qTitle').textContent = item.title || ex;
+    $('qDone').innerHTML = item.next ? 'Next: ' + esc(item.next) + ' &rsaquo;' : 'Done &#10003;';
     $('qSub').textContent = item.person + ' \u00b7 ' + n + ' set' + (n === 1 ? '' : 's') + (hold ? ' \u00b7 seconds held' : '');
     $('qkgField').hidden = !w; $('qkgLabel').textContent = kgLabel(ex); $('qkg').value = fmtKg(kg || 0);
     quickEx = ex; refreshPlates();
@@ -4563,7 +4675,7 @@ var QUOTES = [
     d.item.style.transform = ''; d.item.classList.remove('dragging');
     if (!d.moved) return;
     var ids = Array.prototype.filter.call(d.list.children, function (x) { return x.classList.contains('planitem') && !x.classList.contains('done'); })
-      .map(function (x) { return x.getAttribute('data-pid'); });
+      .reduce(function (l, x) { return l.concat(x.getAttribute('data-pid').split(',')); }, []);   // a superset moves as one
     ids.forEach(function (id, k) { (DATA.plan || []).forEach(function (x) { if (x.id === id) x.order = k + 1; }); });
     DATA.plan.sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
     queueTask(function () { return call('reorderPlan', ids.map(realPid).filter(function (id) { return id.indexOf('tmp-') !== 0; })); })
